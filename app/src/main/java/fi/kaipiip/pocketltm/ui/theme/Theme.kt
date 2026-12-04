@@ -1,6 +1,5 @@
 package fi.kaipiip.pocketltm.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -12,25 +11,41 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = C10,
+    primaryContainer = C20,
+    onPrimary = C80,
+    onPrimaryContainer = C80,
+    secondary = C20,
+    secondaryContainer = Accent,
+    onSecondary = Accent,
+    onSecondaryContainer = C10,
+    tertiary = C30,
+    tertiaryContainer = C20,
+    onTertiary = C100,
+    onTertiaryContainer = C50,
+    errorContainer = C20,
+    error = Err30,
+    onErrorContainer = Err50,
+    onError = C80
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    primary = C80,
+    primaryContainer = C100,
+    onPrimary = C40,
+    onPrimaryContainer = C10,
+    secondary = C50,
+    secondaryContainer = Accent,
+    onSecondary = C10,
+    onSecondaryContainer = C10,
+    tertiary = C30,
+    tertiaryContainer = C100,
+    onTertiary = C80,
+    onTertiaryContainer = C50,
+    errorContainer = C100,
+    error = Err30,
+    onErrorContainer = Err50,
+    onError = C100
 )
 
 @Composable
