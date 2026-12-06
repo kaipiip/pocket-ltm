@@ -11,58 +11,66 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = C10,
-    primaryContainer = C20,
-    onPrimary = C80,
-    onPrimaryContainer = C80,
+    primary = C30,
+    primaryContainer = C50,
+    onPrimary = C100,
+    onPrimaryContainer = C100,
     secondary = C20,
-    secondaryContainer = Accent,
-    onSecondary = Accent,
-    onSecondaryContainer = C10,
-    tertiary = C30,
-    tertiaryContainer = C20,
-    onTertiary = C100,
-    onTertiaryContainer = C50,
-    errorContainer = C20,
+    secondaryContainer = C30,
+    onSecondary = C90,
+    onSecondaryContainer = C70,
+    tertiary = C60,
+    tertiaryContainer = C50,
+    onTertiary = C20,
+    onTertiaryContainer = C20,
     error = Err30,
-    onErrorContainer = Err50,
-    onError = C80
+    errorContainer = Err50,
+    onError = PureWhite,
+    onErrorContainer = C20,
+    outline = C90,
+    background = C30,
+    onBackground = C100,
+    surface = C50,
+    onSurface = C100,
+    surfaceVariant = C55,
+    onSurfaceVariant = C70
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = C80,
+    primary = C60,
     primaryContainer = C100,
-    onPrimary = C40,
-    onPrimaryContainer = C10,
-    secondary = C50,
-    secondaryContainer = Accent,
-    onSecondary = C10,
-    onSecondaryContainer = C10,
+    onPrimary = C100,
+    onPrimaryContainer = C20,
+    secondary = C40,
+    secondaryContainer = C80,
+    onSecondary = C100,
+    onSecondaryContainer = C20,
     tertiary = C30,
-    tertiaryContainer = C100,
-    onTertiary = C80,
-    onTertiaryContainer = C50,
-    errorContainer = C100,
+    tertiaryContainer = C60,
+    onTertiary = C100,
+    onTertiaryContainer = C20,
     error = Err30,
-    onErrorContainer = Err50,
-    onError = C100
+    errorContainer = Err50,
+    onError = PureWhite,
+    onErrorContainer = C20,
+    outline = C20,
+    background = C60,
+    onBackground = C100,
+    surface = C100,
+    onSurface = C20,
+    surfaceVariant = C90,
+    onSurfaceVariant = C30
 )
 
 @Composable
 fun PocketLTMTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    val colorScheme = if (!darkTheme){
+        LightColorScheme
+    } else {
+        DarkColorScheme
     }
 
     MaterialTheme(
