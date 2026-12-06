@@ -1,4 +1,4 @@
-package fi.kaipiip.pocketltm.ui
+package fi.kaipiip.pocketltm.ui.view
 
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -11,6 +11,11 @@ class PocketLTMHomeViewModel : ViewModel() {
 //  TO DO: init {
 //      initList()
 //  }
-//  Eli ostoslistan/muiden listojen lataaminen käyttöön
+//  Eli ostoslistan/muiden listojen lataaminen käyttöön (private)
 
 }
+data class PocketLTMHomeUIState(
+    val list: List<String> = emptyList(),
+    val loading: Boolean = false,
+    val error: String? = null
+)
