@@ -26,7 +26,9 @@ object ItemsList {
      * Function sets given String as a title to this List
      * */
     fun giveListTitle(title: String){
-        setTitle(title)
+        if(title.isNotBlank()){
+            setTitle(title)
+        }
     }
 
     /**
@@ -34,12 +36,16 @@ object ItemsList {
      * Used by Jackson Library.
      * */
     fun setItems(list: List<ListItem>){
-        itemList.addAll(list)
+        if(list.isNotEmpty()){
+            itemList.addAll(list)
+        }
     }
 
     /*----------------Others---------------------------------------------------------------------*/
     fun addItem(listItem: ListItem){
-        itemList.add(listItem)
+        if (listItem.title.isNotBlank()) {
+            itemList.add(listItem)
+        }
     }
 
     fun removeItem(listItem: ListItem){
