@@ -1,5 +1,7 @@
 package fi.kaipiip.pocketltm
 
+import fi.kaipiip.pocketltm.model.ItemsList
+import fi.kaipiip.pocketltm.model.ListItem
 import org.junit.Test
 
 import org.junit.Assert.*
@@ -9,9 +11,12 @@ import org.junit.Assert.*
  *
  * See [testing documentation](http://d.android.com/tools/testing).
  */
-class ExampleUnitTest {
+class ItemsListUnitTest {
     @Test
-    fun addition_isCorrect() {
-        assertEquals(4, 2 + 2)
+    fun addItem_isCorrect() {
+        val shoppinglist = ItemsList
+        val listItem = ListItem(title = "milk")
+        shoppinglist.addItem(listItem)
+        assertEquals(1, shoppinglist.getItems().size)
     }
 }
