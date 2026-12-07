@@ -25,8 +25,8 @@ jobs:
       with:
         gradle-version: '9.9.3'
       
-    - name: Build with Gradle
-      run: ./gradlew build
+    - name: Build with Gradle 9.9.3
+      run: gradle build
 
-    - name: Unit tests with Gradle
-      run: ./gradlew test
+    - name: Unit tests with Gradle 9.9.3
+      run: gradle test
