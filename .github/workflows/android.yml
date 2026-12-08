@@ -30,3 +30,6 @@ jobs:
 
     - name: Unit tests with Gradle 9.9.3
       run: gradle test
+
+    - name: Kover coverage tests
+      run: gradle koverHtmlReport

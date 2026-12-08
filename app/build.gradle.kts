@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    id("org.jetbrains.kotlinx.kover") version "0.9.11"
     kotlin("plugin.serialization") version "2.5.0"
 }
 
@@ -21,6 +22,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            enableUnitTestCoverage = true
+            enableAndroidTestCoverage = false
+        }
         release {
             optimization {
                 enable = false
