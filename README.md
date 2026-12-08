@@ -1,6 +1,6 @@
 # Pocket LTM
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Android CI](https://github.com/kaipiip/pocket-ltm/actions/workflows/android.yml/badge.svg)](https://github.com/kaipiip/pocket-ltm/actions/workflows/android.yml) [![codecov](https://codecov.io/gh/kaipiip/pocket-ltm/graph/badge.svg?token=LHSX1STJP0)](https://codecov.io/gh/kaipiip/pocket-ltm)
+[![Android CI](https://github.com/kaipiip/pocket-ltm/actions/workflows/android.yml/badge.svg)](https://github.com/kaipiip/pocket-ltm/actions/workflows/android.yml)
 #### Pocket long-time-memory Android app
 The application is a simple tool I designed for personal use to help creating a shopping list 
 for groceries or other things to acquire. The app works as a personal 
