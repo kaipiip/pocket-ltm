@@ -28,8 +28,20 @@ jobs:
     - name: Build with Gradle 9.9.3
       run: gradle build
 
+  unit_tests:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v6
     - name: Unit tests with Gradle 9.9.3
+      id: tests
       run: gradle test
 
-    - name: Kover coverage tests
-      run: gradle koverHtmlReport
+    - name: Coverage report with Gradle 9.9.3
+      run: gradle createDebugUnitTestCoverageReport
+
+    - name: Upload Report to Codecov
+      uses: codecov/codecov-action@v2
+      with:
+        files: "app/build/reports/coverage/test/debug/report.xml"

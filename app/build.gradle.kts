@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    id ("org.jetbrains.kotlinx.kover")
     kotlin("plugin.serialization") version "2.5.0"
 }
 
@@ -59,15 +58,4 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
 
-}
-
-kover {
-    reports {
-        // filters for all report types of all build variants
-        filters {
-            excludes {
-                androidGeneratedClasses()
-            }
-        }
-    }
 }
