@@ -57,7 +57,7 @@ fun PocketLTMAppContent(
             .background(MaterialTheme.colorScheme.background)
     ) {
         CreateViewLegend("TODAY'S SHOPPING LIST")
-        ShoppingList(modifier, list = ItemsList)
+        ShoppingList(modifier, pocketLTMHomeUIState.list)
     }
 
 }
