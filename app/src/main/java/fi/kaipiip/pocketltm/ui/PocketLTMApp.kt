@@ -21,11 +21,21 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import fi.kaipiip.pocketltm.model.ItemsList
 import fi.kaipiip.pocketltm.ui.view.PocketLTMHomeUIState
+import fi.kaipiip.pocketltm.ui.view.components.CreateViewLegend
+import fi.kaipiip.pocketltm.ui.view.components.ShoppingList
 
 @Composable
 fun PocketLTMApp (
@@ -44,8 +54,10 @@ fun PocketLTMAppContent(
     Column(
         modifier = modifier
             .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
     ) {
-
+        CreateViewLegend("TODAY'S SHOPPING LIST")
+        ShoppingList(modifier, pocketLTMHomeUIState.list)
     }
 
 }

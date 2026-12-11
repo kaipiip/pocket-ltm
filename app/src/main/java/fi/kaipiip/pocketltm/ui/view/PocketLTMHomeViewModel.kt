@@ -36,12 +36,13 @@ class PocketLTMHomeViewModel : ViewModel() {
     }
 
     private fun initList(){
-        val list = ItemsList.getItems()
+        val list = ItemsList // TODO: load saved list  from file
+        _uiState.value = PocketLTMHomeUIState(list = list)
     }
 
 }
 data class PocketLTMHomeUIState(
-    val list: List<ListItem> = emptyList(),
+    val list: ItemsList = ItemsList,
     val loading: Boolean = false,
     val error: String? = null
 )
