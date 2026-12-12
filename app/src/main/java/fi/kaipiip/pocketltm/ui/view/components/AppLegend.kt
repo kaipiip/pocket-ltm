@@ -39,7 +39,7 @@ fun CreateViewLegend(text: String, modifier: Modifier = Modifier){
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(15.dp)
+            .height(25.dp)
             .background(MaterialTheme.colorScheme.onTertiaryContainer)
     )
     /*View Legend*/
