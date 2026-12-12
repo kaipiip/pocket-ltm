@@ -38,4 +38,24 @@ class ItemsListUnitTest {
         shoppinglist.addItem(listItem)
         assertEquals(1, shoppinglist.getItems().size)
     }
+    @Test
+    fun addItem_empty() {
+        val shoppinglist = ItemsList
+        shoppinglist.addItem(listItem = ListItem(""))
+        assertEquals(0, shoppinglist.getItems().size)
+    }
+    @Test
+    fun addItem_whitespace() {
+        val shoppinglist = ItemsList
+        shoppinglist.addItem(listItem = ListItem("   "))
+        assertEquals(0, shoppinglist.getItems().size)
+    }
+    @Test
+    fun removeItem_isCorrect() {
+        val shoppinglist = ItemsList
+        val listItem = ListItem(title = "milk")
+        shoppinglist.addItem(listItem)
+        shoppinglist.removeItem(listItem)
+        assertEquals(0, shoppinglist.getItems().size)
+    }
 }
