@@ -21,17 +21,16 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.ui.view.components
 
-import android.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxColors
 import androidx.compose.material3.MaterialTheme
@@ -45,58 +44,95 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import fi.kaipiip.pocketltm.model.ItemsList
-import fi.kaipiip.pocketltm.model.ListItem
 
+/**
+ * Composes shopping list to main view
+ * @modifier modifier passed to this function
+ * @param list ItemsList of which's items are LazyColumn content
+ * */
 @Composable
-fun ShoppingList(modifier: Modifier = Modifier, list: ItemsList) {
+fun SimpleListView(modifier: Modifier = Modifier, list: ItemsList) {
+    var listSize = 20 // Amount of rows, empty/not empty on screen
+
+    if(list.getItems().size - listSize > 0){
+        listSize = list.getItems().size
+    }
+
     LazyColumn(
         modifier = modifier
-            .padding(15.dp, 0.dp)
+            .padding(25.dp, 0.dp)
+            .fillMaxSize()
     ){
-        items(list.getItems()){ item ->
-            CreateItemRow(modifier, item)
+        items(listSize) {
+            CreateItemRow(modifier, list, it)
         }
     }
 }
 
+/**
+ * Composes one row for a ItemsList's item to LazyColumn. Each row has
+ * columns for a checkbox and item's title(String). If ItemsList has less than
+ * 20 items, function composes empty rows for visual context.
+ * @modifier modifier
+ * @param list ItemsList of which's item's row is being composed
+ * @param index index of LazyColumn loop
+ * */
 @Composable
-fun CreateItemRow(modifier: Modifier = Modifier, item: ListItem) {
-    Row(
-        modifier = modifier
-            .background(MaterialTheme.colorScheme.primaryContainer)
-    )
-    {
-        var checked by remember { mutableStateOf(item.completion) }
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Checkbox(
-                checked = checked,
-                onCheckedChange = { checked = it },
-                colors = CheckboxColors(
-                    checkedCheckmarkColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    uncheckedCheckmarkColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    checkedBoxColor = MaterialTheme.colorScheme.secondaryContainer,
-                    uncheckedBoxColor = MaterialTheme.colorScheme.secondaryContainer,
-                    disabledCheckedBoxColor = MaterialTheme.colorScheme.secondaryContainer,
-                    disabledUncheckedBoxColor = MaterialTheme.colorScheme.secondaryContainer,
-                    disabledIndeterminateBoxColor = MaterialTheme.colorScheme.secondaryContainer,
-                    checkedBorderColor = MaterialTheme.colorScheme.outline,
-                    uncheckedBorderColor = MaterialTheme.colorScheme.outline,
-                    disabledBorderColor = MaterialTheme.colorScheme.outline,
-                    disabledUncheckedBorderColor = MaterialTheme.colorScheme.outline,
-                    disabledIndeterminateBorderColor = MaterialTheme.colorScheme.outline
+private fun CreateItemRow(modifier: Modifier, list: ItemsList, index: Int){
+
+    if(index < list.getItems().size){
+        val item = list.getItem(index)
+        Row(
+            modifier = modifier
+                .padding(0.dp,0.dp, 0.dp, 2.dp)
+                .background(MaterialTheme.colorScheme.primaryContainer)
+                .height(25.dp)
+                .fillMaxWidth()
+                .selectable(selected = false, enabled = true, onClick = {})
+        )
+        {
+            var checked by remember { mutableStateOf(item.completion) }
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Checkbox(
+                    checked = checked,
+                    onCheckedChange = { checked = it },
+                    colors = CheckboxColors(
+                        checkedCheckmarkColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                        uncheckedCheckmarkColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                        checkedBoxColor = MaterialTheme.colorScheme.secondaryContainer,
+                        uncheckedBoxColor = MaterialTheme.colorScheme.secondaryContainer,
+                        disabledCheckedBoxColor = MaterialTheme.colorScheme.secondaryContainer,
+                        disabledUncheckedBoxColor = MaterialTheme.colorScheme.secondaryContainer,
+                        disabledIndeterminateBoxColor = MaterialTheme.colorScheme.secondaryContainer,
+                        checkedBorderColor = MaterialTheme.colorScheme.outline,
+                        uncheckedBorderColor = MaterialTheme.colorScheme.outline,
+                        disabledBorderColor = MaterialTheme.colorScheme.outline,
+                        disabledUncheckedBorderColor = MaterialTheme.colorScheme.outline,
+                        disabledIndeterminateBorderColor = MaterialTheme.colorScheme.outline
+                    )
                 )
-            )
+            }
+            Column(
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.Start,
+                modifier = modifier.fillMaxWidth()
+            ) {
+                Text(text = item.title,
+                    style = MaterialTheme.typography.bodyLarge
+                )
+            }
         }
-        Column(
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.Start
-        ) {
-            Text(text = item.title,
-                style = MaterialTheme.typography.bodyLarge
-            )
-        }
+    } else if (20 - index > 0 || list.getItems().isEmpty()){
+        // Empty rows for visual context
+        Row(
+            modifier = modifier
+                .padding(0.dp,0.dp, 0.dp, 2.dp)
+                .background(MaterialTheme.colorScheme.primaryContainer)
+                .height(25.dp)
+                .fillMaxWidth()
+        ){}
     }
 }
