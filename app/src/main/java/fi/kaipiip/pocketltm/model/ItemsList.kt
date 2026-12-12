@@ -38,6 +38,10 @@ object ItemsList {
         return itemList.toList()
     }
 
+    fun getItem(index: Int): ListItem {
+        return itemList[index]
+    }
+
     /*----------------Setters--------------------------------------------------------------------*/
     private fun setTitle(title: String){
         this.title = title
