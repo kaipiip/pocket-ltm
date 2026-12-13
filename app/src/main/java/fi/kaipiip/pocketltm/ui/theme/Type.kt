@@ -63,7 +63,7 @@ val Typography = Typography(
         fontWeight = FontWeight.Normal,
         fontSize = 22.sp,
         lineHeight = 28.sp,
-        letterSpacing = 2.sp
+        letterSpacing = 3.sp
     ),
     bodyLarge = TextStyle(
         fontFamily = codeFamily,
