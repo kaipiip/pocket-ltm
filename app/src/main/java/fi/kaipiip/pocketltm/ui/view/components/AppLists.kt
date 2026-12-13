@@ -51,20 +51,21 @@ import fi.kaipiip.pocketltm.model.ItemsList
  * @param list ItemsList of which's items are LazyColumn content
  * */
 @Composable
-fun SimpleListView(modifier: Modifier = Modifier, list: ItemsList) {
+fun SimpleListView(list: ItemsList) {
     var listSize = 20 // Amount of rows, empty/not empty on screen
+    val listHeight = 20 * 27
 
     if(list.getItems().size - listSize > 0){
         listSize = list.getItems().size
     }
 
     LazyColumn(
-        modifier = modifier
-            .padding(25.dp, 0.dp)
-            .fillMaxSize()
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(listHeight.dp)
     ){
         items(listSize) {
-            CreateItemRow(modifier, list, it)
+            CreateItemRow(list, it)
         }
     }
 }
@@ -78,12 +79,12 @@ fun SimpleListView(modifier: Modifier = Modifier, list: ItemsList) {
  * @param index index of LazyColumn loop
  * */
 @Composable
-private fun CreateItemRow(modifier: Modifier, list: ItemsList, index: Int){
+private fun CreateItemRow(list: ItemsList, index: Int){
 
     if(index < list.getItems().size){
         val item = list.getItem(index)
         Row(
-            modifier = modifier
+            modifier = Modifier
                 .padding(0.dp,0.dp, 0.dp, 2.dp)
                 .background(MaterialTheme.colorScheme.primaryContainer)
                 .height(25.dp)
@@ -118,7 +119,7 @@ private fun CreateItemRow(modifier: Modifier, list: ItemsList, index: Int){
             Column(
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.Start,
-                modifier = modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth()
             ) {
                 Text(text = item.title,
                     style = MaterialTheme.typography.bodyLarge
@@ -128,7 +129,7 @@ private fun CreateItemRow(modifier: Modifier, list: ItemsList, index: Int){
     } else if (20 - index > 0 || list.getItems().isEmpty()){
         // Empty rows for visual context
         Row(
-            modifier = modifier
+            modifier = Modifier
                 .padding(0.dp,0.dp, 0.dp, 2.dp)
                 .background(MaterialTheme.colorScheme.primaryContainer)
                 .height(25.dp)

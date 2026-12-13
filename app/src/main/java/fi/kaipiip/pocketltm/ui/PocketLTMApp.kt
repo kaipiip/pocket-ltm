@@ -22,14 +22,30 @@
 package fi.kaipiip.pocketltm.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import fi.kaipiip.pocketltm.ui.view.PocketLTMHomeUIState
 import fi.kaipiip.pocketltm.ui.view.components.CreateViewLegend
 import fi.kaipiip.pocketltm.ui.view.components.SimpleListView
+import fi.kaipiip.pocketltm.ui.view.components.AddTextField
 
 @Composable
 fun PocketLTMApp (
@@ -45,13 +61,27 @@ fun PocketLTMAppContent(
     modifier: Modifier = Modifier,
     pocketLTMHomeUIState: PocketLTMHomeUIState
 ){
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background
     ) {
-        CreateViewLegend("TODAY'S SHOPPING LIST")
-        SimpleListView(modifier, pocketLTMHomeUIState.list)
-    }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .safeContentPadding()
+        ) {
+            CreateViewLegend("TODAY'S SHOPPING LIST")
 
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(25.dp, 0.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Top
+            ) {
+                SimpleListView(pocketLTMHomeUIState.list)
+                AddTextField(pocketLTMHomeUIState.list, "New item")
+            }
+        }
+    }
 }

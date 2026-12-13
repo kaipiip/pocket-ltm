@@ -21,5 +21,45 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.ui.view.components
 
-class AppInputFields {
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import fi.kaipiip.pocketltm.model.ItemsList
+
+/**
+ * Creates OutlinedTextField with parameter String as label.
+ * Input is added to specified ItemsList
+ * @param list ItemsList which receives text field input
+ * @param label String used as text field's label
+ * */
+@Composable
+fun AddTextField(list: ItemsList, label: String){
+
+    // TODO: Input handling
+    // TODO: Mobile keyboard settings, current text field gets hidden by keyboard
+    // TODO: Visual modifications
+    // TODO: Error colorings, validation
+    OutlinedTextField(
+        state = rememberTextFieldState("Hello"),
+        label = { Text(label) },
+        modifier = Modifier
+            .fillMaxWidth(),
+        lineLimits = TextFieldLineLimits.SingleLine,
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+            focusedTextColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            unfocusedContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
+            unfocusedTextColor = MaterialTheme.colorScheme.onTertiaryContainer,
+            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+            focusedBorderColor = MaterialTheme.colorScheme.outline,
+            focusedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            unfocusedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+        ),
+    )
 }

@@ -26,12 +26,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 @Composable
 fun CreateViewLegend(text: String, modifier: Modifier = Modifier){
@@ -39,20 +42,27 @@ fun CreateViewLegend(text: String, modifier: Modifier = Modifier){
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(15.dp)
+            .height(25.dp)
             .background(MaterialTheme.colorScheme.onTertiaryContainer)
     )
     /*View Legend*/
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(15.dp, 15.dp)
+            .padding(25.dp, 15.dp, 25.dp, 25.dp)
             .background(MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.Center
     ){
         Text(text = text,
-        style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onBackground
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onBackground,
+            modifier = modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(
+                minFontSize = 19.sp,
+                maxFontSize = 26.sp
+            )
         )
     }
 }

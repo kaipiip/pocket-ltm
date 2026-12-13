@@ -1,0 +1,5 @@
+ignore:
+  - "app/src/main/java/fi/kaipiip/pocketltm/ui/theme/Theme.kt"
+  - "app/src/main/java/fi/kaipiip/pocketltm/ui/theme/Color.kt"
+  - "app/src/main/java/fi/kaipiip/pocketltm/ui/theme/Type.kt"
+  - "app/src/main/java/fi/kaipiip/pocketltm/ui/view/"
