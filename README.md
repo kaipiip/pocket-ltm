@@ -46,7 +46,7 @@ and Kotlin during my free time.
 7. &#x2610; I can add the saved recipe's ingredients to today's shopping list
 8. &#x2610; I can navigate back to main view
 9. &#x2610; I am notified of invalid and missing input and cannot add empty lines to recipe
-10. &#x2610; Blank space from my input is trimmed
+10. &#x2610; Whitespace from my input is trimmed
 
 ### Recipe view
 #### As a user:
