@@ -33,7 +33,7 @@ and Kotlin during my free time.
 11. &#x2610; I can save current shopping list as a personal list
 12. &#x2610; I can navigate to view my saved lists
 13. &#x2610; I am notified of invalid input and cannot add empty lines to shopping list 
-14. &#x2610; Blank space from my input is trimmed
+14. &#x2610; Whitespace from my input is trimmed
 
 ### New recipe view
 #### As a user:
