@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxColors
@@ -59,10 +60,13 @@ fun SimpleListView(list: ItemsList) {
         listSize = list.getItems().size
     }
 
+    val state = rememberLazyListState()
     LazyColumn(
+        state = state,
         modifier = Modifier
             .fillMaxWidth()
-            .height(listHeight.dp)
+            .height(listHeight.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp)
     ){
         items(listSize) {
             CreateItemRow(list, it)
@@ -85,7 +89,6 @@ private fun CreateItemRow(list: ItemsList, index: Int){
         val item = list.getItem(index)
         Row(
             modifier = Modifier
-                .padding(0.dp,0.dp, 0.dp, 2.dp)
                 .background(MaterialTheme.colorScheme.primaryContainer)
                 .height(25.dp)
                 .fillMaxWidth()
@@ -130,7 +133,6 @@ private fun CreateItemRow(list: ItemsList, index: Int){
         // Empty rows for visual context
         Row(
             modifier = Modifier
-                .padding(0.dp,0.dp, 0.dp, 2.dp)
                 .background(MaterialTheme.colorScheme.primaryContainer)
                 .height(25.dp)
                 .fillMaxWidth()

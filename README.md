@@ -20,7 +20,7 @@ and Kotlin during my free time.
 ## App Features as User stories and current development process &#x2610;/&#x2611;
 ### Main view:
 #### As a user:
-1. &#x2610; I can view today's shopping list 
+1. &#x2611; I can view today's shopping list 
 2. &#x2610; I can list items to the shopping list 
 3. &#x2610; I can check items off of the shopping list 
 4. &#x2610; I can remove items from the shopping list
