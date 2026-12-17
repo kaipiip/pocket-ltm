@@ -18,12 +18,13 @@ jobs:
       with:
         java-version: '17'
         distribution: 'temurin'
-        cache: gradle
         
     - name: Setup Gradle 9.9.3
       uses: gradle/actions/setup-gradle@v6
       with:
         gradle-version: '9.9.3'
+        cache-provider: basic
+        cache-cleanup: always
       
     - name: Build with Gradle 9.9.3
       run: gradle build
@@ -38,9 +39,20 @@ jobs:
       id: tests
       run: gradle test
 
+  coverage_report:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v6
     - name: Coverage report with Gradle 9.9.3
+      id: tests
       run: gradle createDebugUnitTestCoverageReport
 
+  Upload_results_to_Codecov:
+    runs-on: ubuntu-latest
+
+    steps:
     - name: Upload coverage to Codecov
       uses: codecov/codecov-action@v5
       with:
