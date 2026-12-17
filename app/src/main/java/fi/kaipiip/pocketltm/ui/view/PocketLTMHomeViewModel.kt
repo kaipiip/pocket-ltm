@@ -22,27 +22,48 @@
 package fi.kaipiip.pocketltm.ui.view
 
 import androidx.lifecycle.ViewModel
+import fi.kaipiip.pocketltm.ItemEvent
+import fi.kaipiip.pocketltm.ItemState
+import fi.kaipiip.pocketltm.SortType
 import fi.kaipiip.pocketltm.model.ItemsList
+import fi.kaipiip.pocketltm.model.ItemsListDao
 import fi.kaipiip.pocketltm.model.ListItem
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-class PocketLTMHomeViewModel : ViewModel() {
-    private val _uiState = MutableStateFlow(PocketLTMHomeUIState(loading = true))
-    val uiState: StateFlow<PocketLTMHomeUIState> = _uiState
+class PocketLTMHomeViewModel(
+    private val dao: ItemsListDao
+) : ViewModel() {
 
-    init {
-        initList()
+    private val _sortType = MutableStateFlow(SortType.ID)
+    private val _uiState = MutableStateFlow(ItemState())
+//    val uiState: StateFlow<PocketLTMHomeUIState> = _uiState
+
+    fun onEvent(event: ItemEvent){
+        when(event) {
+            is ItemEvent.DeleteItem -> TODO()
+            ItemEvent.HideDialog -> TODO()
+            ItemEvent.SaveItem -> TODO()
+            ItemEvent.ShowDialog -> TODO()
+            is ItemEvent.SortItems -> TODO()
+            is ItemEvent.setCompletion -> TODO()
+            is ItemEvent.setTitle -> TODO()
+        }
     }
-
-    private fun initList(){
-        val list = ItemsList // TODO: load saved list  from file
-        _uiState.value = PocketLTMHomeUIState(list = list)
-    }
-
 }
-data class PocketLTMHomeUIState(
-    val list: ItemsList = ItemsList,
-    val loading: Boolean = false,
-    val error: String? = null
-)
+
+//    init {
+//        initList()
+//    }
+//
+//    private fun initList(){
+//        val list = ItemsList
+//        _uiState.value = PocketLTMHomeUIState(list = list)
+//    }
+
+//}
+//data class PocketLTMHomeUIState(
+//    val list: ItemsList = ItemsList,
+//    val loading: Boolean = false,
+//    val error: String? = null
+//)

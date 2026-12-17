@@ -21,11 +21,17 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.model
 
+import androidx.room3.Entity
+import androidx.room3.PrimaryKey
+
 
 /**
  * A data class for Items on Simple lists
  * */
+@Entity
 data class ListItem (
     val title: String,
-    val completion: Boolean = false
+    val completion: Boolean = false,
+    @PrimaryKey(autoGenerate = true)
+    val id: Int = 0
 )
