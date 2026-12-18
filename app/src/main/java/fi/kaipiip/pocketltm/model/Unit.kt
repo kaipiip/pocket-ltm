@@ -22,5 +22,25 @@
 package fi.kaipiip.pocketltm.model
 
 enum class Unit {
-    G, KG, ML, DL, L, TSP, TBSP, PC, PORTION
+    G, KG, ML, DL, L, TSP, TBSP, PC, PORTION;
+
+    /**
+     * Override's Unit.toString() to return enum-value
+     * as lower case string.
+     * @return Unit ENUM -value as lowercase string
+     * */
+    @Override
+    override fun toString(): String{
+        return when (this) {
+            G -> "g"
+            KG -> "kg"
+            ML -> "ml"
+            DL -> "dl"
+            L -> "l"
+            TSP -> "tsp"
+            TBSP -> "tbsp"
+            PC -> "piece"
+            PORTION -> "portion"
+        }
+    }
 }
