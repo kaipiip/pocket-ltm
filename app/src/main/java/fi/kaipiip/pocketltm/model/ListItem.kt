@@ -21,17 +21,17 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.model
 
+import androidx.room3.ColumnInfo
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
 
 
 /**
- * A data class for Items on Simple lists
+ * A data class for Items on simple lists like shopping list
  * */
-@Entity
+@Entity(tableName = "shopping_list")
 data class ListItem (
-    val title: String,
-    val completion: Boolean = false,
-    @PrimaryKey(autoGenerate = true)
-    val id: Int = 0
-)
+    @ColumnInfo(name = "title") val title: String,
+    @ColumnInfo(name = "completion") val completion: Boolean = false,
+    @PrimaryKey(autoGenerate = true) val id: Int?
+): java.io.Serializable

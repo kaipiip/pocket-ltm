@@ -19,16 +19,30 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm
+package fi.kaipiip.pocketltm.model
 
-import fi.kaipiip.pocketltm.model.ListItem
+import androidx.room3.Dao
+import androidx.room3.Delete
+import androidx.room3.Query
+import androidx.room3.Upsert
+import kotlinx.coroutines.flow.Flow
 
-sealed interface ItemEvent {
-    object SaveItem: ItemEvent
-    data class setTitle(val title: String): ItemEvent
-    data class setCompletion(val completion: Boolean): ItemEvent
-    data class DeleteItem(val listItem: ListItem): ItemEvent
-    data class SortItems(val sortType: SortType): ItemEvent
-    object ShowDialog: ItemEvent
-    object HideDialog: ItemEvent
+/**
+ * Data Access Object for ListItems in PocketDatabase
+ * */
+@Dao
+interface ItemsDao {
+
+    @Upsert
+    suspend fun upsertItem(listItem: ListItem)
+    @Delete
+    suspend fun deleteItem(listItem: ListItem)
+    @Query("SELECT * FROM shopping_list ORDER BY id ASC")
+    fun getListItems(): Flow<List<ListItem>>
+    @Query("SELECT * FROM shopping_list ORDER BY completion ASC")
+    fun getListItemsSortedByCompletion(): Flow<List<ListItem>>
+    @Query("SELECT * FROM shopping_list ORDER BY title ASC")
+    fun getListItemsSortedByTitle(): Flow<List<ListItem>>
+    @Query("UPDATE shopping_list set title = :title, completion = :completion where id = :id")
+    suspend fun updateItem(id: Int?, title: String?, completion: Boolean?)
 }

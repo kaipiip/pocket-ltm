@@ -19,43 +19,44 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm
+package fi.kaipiip.pocketltm.ui.view
 
-import fi.kaipiip.pocketltm.model.ItemsList
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import fi.kaipiip.pocketltm.database.PocketDatabase
+import fi.kaipiip.pocketltm.database.PocketRepository
 import fi.kaipiip.pocketltm.model.ListItem
-import org.junit.Test
-
-import org.junit.Assert.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 
 /**
- * Unit tests for ItemsList -object
- */
-class ItemsListUnitTest {
-    @Test
-    fun addItem_isCorrect() {
-        val shoppinglist = ItemsList
-        val listItem = ListItem(title = "milk")
-        shoppinglist.addItem(listItem)
-        assertEquals(1, shoppinglist.getItems().size)
+ * ViewModel for Android application.
+ * Call's PocketRepository's functions to access database.
+ * */
+class PocketViewModel(
+    application: Application
+): AndroidViewModel(application)
+{
+    private val repository: PocketRepository
+    val allItems : Flow<List<ListItem>>
+
+    init {
+        val dao = PocketDatabase.getDatabase(application).getShoppingListDao()
+        repository = PocketRepository(dao)
+        allItems = repository.allItems
     }
-    @Test
-    fun addItem_empty() {
-        val shoppinglist = ItemsList
-        shoppinglist.addItem(listItem = ListItem(""))
-        assertEquals(0, shoppinglist.getItems().size)
+
+    fun upsertItem(item: ListItem) = viewModelScope.launch(Dispatchers.IO){
+        repository.upsertItem(item)
     }
-    @Test
-    fun addItem_whitespace() {
-        val shoppinglist = ItemsList
-        shoppinglist.addItem(listItem = ListItem("   "))
-        assertEquals(0, shoppinglist.getItems().size)
+
+    fun deleteItem(item: ListItem) = viewModelScope.launch(Dispatchers.IO){
+        repository.deleteItem(item)
     }
-    @Test
-    fun removeItem_isCorrect() {
-        val shoppinglist = ItemsList
-        val listItem = ListItem(title = "milk")
-        shoppinglist.addItem(listItem)
-        shoppinglist.removeItem(listItem)
-        assertEquals(0, shoppinglist.getItems().size)
+
+    fun updateItem(item: ListItem) = viewModelScope.launch(Dispatchers.IO){
+        repository.updateItem(item)
     }
 }
