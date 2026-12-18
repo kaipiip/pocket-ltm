@@ -21,7 +21,7 @@ and Kotlin during my free time.
 ### Main view:
 #### As a user:
 1. &#x2611; I can view today's shopping list 
-2. &#x2610; I can list items to the shopping list 
+2. &#x2611; I can list items to the shopping list 
 3. &#x2610; I can check items off of the shopping list 
 4. &#x2610; I can remove items from the shopping list
 5. &#x2610; I can empty the shopping list
