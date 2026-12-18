@@ -21,42 +21,88 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.ui.view
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import fi.kaipiip.pocketltm.database.PocketDatabase
-import fi.kaipiip.pocketltm.database.PocketRepository
-import fi.kaipiip.pocketltm.model.ListItem
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.Flow
+import fi.kaipiip.pocketltm.model.*
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
 /**
  * ViewModel for Android application.
  * Call's PocketRepository's functions to access database.
  * */
+@OptIn(ExperimentalCoroutinesApi::class)
 class PocketViewModel(
-    application: Application
-): AndroidViewModel(application)
+    private val dao: ItemsDao
+): ViewModel()
 {
-    private val repository: PocketRepository
-    val allItems : Flow<List<ListItem>>
+    // Initializing state
+    private val _sortType = MutableStateFlow(SortType.ID)
+    private val _items = _sortType
+        .flatMapLatest { sortType ->
+            when(sortType) {
+                SortType.ID -> dao.getListItems()
+                SortType.TITLE -> dao.getListItemsSortedByTitle()
+                SortType.COMPLETION -> dao.getListItemsSortedByCompletion()
+            }
+        }
+        .stateIn(viewModelScope,
+            SharingStarted.WhileSubscribed(),
+            emptyList()
+        )
 
-    init {
-        val dao = PocketDatabase.getDatabase(application).getShoppingListDao()
-        repository = PocketRepository(dao)
-        allItems = repository.allItems
-    }
+    private val _state = MutableStateFlow(ItemState())
+    val state = combine(_state, _sortType, _items) {state, sortType, items ->
+        state.copy(
+            items = items,
+            sortType = sortType
+        )
+    }.stateIn(viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        ItemState()
+    )
 
-    fun upsertItem(item: ListItem) = viewModelScope.launch(Dispatchers.IO){
-        repository.upsertItem(item)
-    }
+    // Event handlers
+    fun onEvent(event: ItemEvent){
+        when(event) {
+            ItemEvent.SaveItem -> {
+                val title = state.value.title.trim()
+                val completion = state.value.completion
 
-    fun deleteItem(item: ListItem) = viewModelScope.launch(Dispatchers.IO){
-        repository.deleteItem(item)
-    }
-
-    fun updateItem(item: ListItem) = viewModelScope.launch(Dispatchers.IO){
-        repository.updateItem(item)
+                if(title.isBlank()){
+                    return
+                }
+                val item = ListItem(
+                    title = title,
+                    completion = completion
+                )
+                viewModelScope.launch {
+                    dao.upsertItem(item)
+                }
+                _state.update { it.copy(
+                    title = "",
+                    completion = false
+                ) }
+            }
+            is ItemEvent.DeleteItem -> {
+                viewModelScope.launch {
+                    dao.deleteItem(event.item)
+                }
+            }
+            is ItemEvent.SetTitle -> {
+                _state.update { it.copy(
+                    title = event.title
+                )}
+            }
+            is ItemEvent.SetCompletion -> {
+                _state.update { it.copy(
+                    completion = event.completion
+                )}
+            }
+            is ItemEvent.SortItems -> {
+                _sortType.value = event.sortType
+            }
+        }
     }
 }

@@ -22,9 +22,9 @@
 package fi.kaipiip.pocketltm.ui.view.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -32,29 +32,39 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import fi.kaipiip.pocketltm.model.ItemsList
+import fi.kaipiip.pocketltm.model.ItemEvent
+import fi.kaipiip.pocketltm.model.ItemState
 
 /**
  * Creates OutlinedTextField with parameter String as label.
- * Input is added to specified ItemsList
- * @param list ItemsList which receives text field input
+ * Text input creates new ListItem and adds it to PocketDatabase
  * @param label String used as text field's label
  * */
 @Composable
-fun AddTextField(list: ItemsList, label: String){
-
-    // TODO: Input handling
-    // TODO: Visual modifications
-    // TODO: Error colorings, validation
-    // TODO: Error message to label
-    // TODO: request focus
+fun AddTextField(
+    state: ItemState,
+    onEvent: (ItemEvent) -> Unit,
+    label: String
+){
+    // TODO(Input handling)
+    // TODO(Visual modifications)
+    // TODO(Error colorings, validation)
+    // TODO(Error message to label)
+    // TODO(request focus)
+    // TODO(Icon for add -button)
     OutlinedTextField(
-        state = rememberTextFieldState(),
-        label = { Text(label) },
+        value = state.title,
+        onValueChange = {
+            onEvent(ItemEvent.SetTitle(it))
+        },
+        placeholder = {
+            Text(label)
+        },
+        singleLine = true,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(0.dp, 0.dp, 0.dp,5.dp),
-        lineLimits = TextFieldLineLimits.SingleLine,
+            .padding(0.dp, 0.dp, 0.dp, 5.dp)
+            .imePadding(),
         colors = OutlinedTextFieldDefaults.colors(
             focusedContainerColor = MaterialTheme.colorScheme.primaryContainer,
             focusedTextColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -66,4 +76,11 @@ fun AddTextField(list: ItemsList, label: String){
             unfocusedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
         ),
     )
+    Button(
+        onClick = {
+            onEvent(ItemEvent.SaveItem)
+        }
+    ) {
+        Text("Add")
+    }
 }

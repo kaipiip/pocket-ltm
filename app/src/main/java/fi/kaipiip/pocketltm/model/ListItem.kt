@@ -33,5 +33,5 @@ import androidx.room3.PrimaryKey
 data class ListItem (
     @ColumnInfo(name = "title") val title: String,
     @ColumnInfo(name = "completion") val completion: Boolean = false,
-    @PrimaryKey(autoGenerate = true) val id: Int?
+    @PrimaryKey(autoGenerate = true) val id: Int = 0
 ): java.io.Serializable

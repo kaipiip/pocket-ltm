@@ -34,5 +34,5 @@ data class Ingredient (
     @ColumnInfo(name = "completion") val completion: Boolean = false,
     @ColumnInfo(name = "amount") val amount: Float,
     @ColumnInfo(name = "unit") val unit: Unit,
-    @PrimaryKey(autoGenerate = true) val id: Int?
+    @PrimaryKey(autoGenerate = true) val id: Int = 0
 ): java.io.Serializable

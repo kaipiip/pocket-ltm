@@ -21,55 +21,48 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.ui
 
-import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.room3.Room
+import fi.kaipiip.pocketltm.database.PocketDatabase
 import fi.kaipiip.pocketltm.ui.theme.PocketLTMTheme
-import fi.kaipiip.pocketltm.ui.view.PocketLTMHomeUIState
-import fi.kaipiip.pocketltm.ui.view.PocketLTMHomeViewModel
+import fi.kaipiip.pocketltm.ui.view.PocketViewModel
 
 class MainActivity : ComponentActivity() {
-    private val viewModel: PocketLTMHomeViewModel by viewModels()
+    private val db by lazy {
+        Room.databaseBuilder(
+            applicationContext,
+            PocketDatabase::class.java,
+            "items.db"
+        ).build()
+    }
+    private val viewModel: PocketViewModel by viewModels<PocketViewModel>(
+        factoryProducer = {
+            object : ViewModelProvider.Factory {
+                override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                    @Suppress("UNCHECKED_CAST")
+                    return PocketViewModel(db.dao) as T
+                }
+            }
+        }
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             PocketLTMTheme {
-                PocketLTMApp(
-                    pocketLTMHomeUIState = uiState
-                )
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                PocketLTMApp(state = state, onEvent = viewModel::onEvent)
             }
         }
-    }
-}
-
-@Preview(
-    uiMode = Configuration.UI_MODE_NIGHT_YES,
-    name = "DefaultPreviewDark"
-)
-@Preview(
-    uiMode = Configuration.UI_MODE_NIGHT_NO,
-    name = "DefaultPreviewLight"
-)
-@Composable
-fun PocketLTMAppPreview() {
-    PocketLTMTheme {
-        PocketLTMApp(
-            pocketLTMHomeUIState = PocketLTMHomeUIState()
-        )
     }
 }
