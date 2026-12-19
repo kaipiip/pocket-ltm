@@ -31,7 +31,7 @@ import androidx.room3.PrimaryKey
  * */
 @Entity(tableName = "shopping_list")
 data class ListItem (
-    @ColumnInfo(name = "title") val title: String,
-    @ColumnInfo(name = "completion") val completion: Boolean = false,
+    @ColumnInfo(name = "title") var title: String,
+    @ColumnInfo(name = "completion") var completion: Boolean = false,
     @PrimaryKey(autoGenerate = true) val id: Int = 0
 ): java.io.Serializable

@@ -30,10 +30,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxColors
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,6 +45,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import fi.kaipiip.pocketltm.model.ItemEvent
 import fi.kaipiip.pocketltm.model.ItemState
@@ -94,18 +100,34 @@ private fun CreateItemRow(
     item: ListItem,
     onEvent: (ItemEvent) -> Unit
 ){
+    // Variable and values for row content changes
     var selected by remember { mutableStateOf(false) }
-    val bgColor: Color
-    val fontColor: Color
+    var bgColor: Color
+    var fontColor: Color
+    var decoration = TextDecoration.None
+    var fontStyle = FontStyle.Normal
 
-    // TODO(Change font to bold)
     if(selected) {
         bgColor = MaterialTheme.colorScheme.tertiary
         fontColor = MaterialTheme.colorScheme.onTertiary
+    } else if (item.completion){
+        decoration = TextDecoration.LineThrough
+        bgColor = MaterialTheme.colorScheme.surfaceVariant
+        fontColor = MaterialTheme.colorScheme.onSurfaceVariant
+        fontStyle = FontStyle.Italic
     } else {
+        decoration = TextDecoration.None
         bgColor = MaterialTheme.colorScheme.primaryContainer
         fontColor = MaterialTheme.colorScheme.onPrimaryContainer
+        fontStyle = FontStyle.Normal
     }
+    if (item.completion && selected){
+        decoration = TextDecoration.LineThrough
+        bgColor = MaterialTheme.colorScheme.tertiary
+        fontColor = MaterialTheme.colorScheme.onTertiary
+        fontStyle = FontStyle.Italic
+    }
+
     Row(
         modifier = Modifier
             .background(bgColor)
@@ -117,14 +139,12 @@ private fun CreateItemRow(
         verticalAlignment = Alignment.CenterVertically
     )
     {
-        var checked by remember { mutableStateOf(item.completion) }
-
         Checkbox(
-            checked = checked,
-            onCheckedChange = {
-                checked = it // TODO(save checked value to database ListItem)
+            checked = item.completion,
+            onCheckedChange = { checked ->
+                onEvent(ItemEvent.UpdateCompletion(item = item, completion = checked))
             },
-            colors = CheckboxColors(
+            colors = CheckboxDefaults.colors(
                 checkedCheckmarkColor = MaterialTheme.colorScheme.onSecondaryContainer,
                 uncheckedCheckmarkColor = MaterialTheme.colorScheme.onSecondaryContainer,
                 checkedBoxColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -141,7 +161,9 @@ private fun CreateItemRow(
         )
         Text(text = item.title,
             style = MaterialTheme.typography.bodyLarge,
-            color = fontColor
+            color = fontColor,
+            textDecoration = decoration,
+            fontStyle = fontStyle
         )
     }
 }

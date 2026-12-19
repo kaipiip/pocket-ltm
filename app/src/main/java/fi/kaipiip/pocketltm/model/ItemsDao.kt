@@ -43,4 +43,6 @@ interface ItemsDao {
     fun getListItemsSortedByCompletion(): Flow<List<ListItem>>
     @Query("SELECT * FROM shopping_list ORDER BY title ASC")
     fun getListItemsSortedByTitle(): Flow<List<ListItem>>
+    @Query("UPDATE shopping_list SET completion = :completion WHERE id = :id")
+    suspend fun updateItemCompletion(id: Int, completion: Boolean)
 }

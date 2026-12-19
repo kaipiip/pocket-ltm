@@ -100,6 +100,14 @@ class PocketViewModel(
                     completion = event.completion
                 )}
             }
+            is ItemEvent.UpdateCompletion -> {
+                viewModelScope.launch {
+                    dao.updateItemCompletion(
+                        id = event.item.id,
+                        completion = event.completion
+                    )
+                }
+            }
             is ItemEvent.SortItems -> {
                 _sortType.value = event.sortType
             }

@@ -22,18 +22,18 @@ and Kotlin during my free time.
 #### As a user:
 1. &#x2611; I can view today's shopping list 
 2. &#x2611; I can list items to the shopping list 
-3. &#x2610; I can check items off of the shopping list 
+3. &#x2611; I can check items off of the shopping list 
 4. &#x2610; I can remove items from the shopping list
 5. &#x2610; I can empty the shopping list
-6. &#x2610; I can close the app and re-open it with same items on the shopping list as there were before closing it
+6. &#x2611; I can close the app and re-open it with same items on the shopping list as there were before closing it
 7. &#x2610; I can navigate between different views and the app remembers my shopping list
-8. &#x2610; The app's color scheme adapts to my preferred OS theme (light/dark)
+8. &#x2611; The app's color scheme adapts to my preferred OS theme (light/dark)
 9. &#x2610; I can navigate to create and save a new recipe's ingredient list
 10. &#x2610; I can navigate to view saved recipes
 11. &#x2610; I can save current shopping list as a personal list
 12. &#x2610; I can navigate to view my saved lists
 13. &#x2610; I am notified of invalid input and cannot add empty lines to shopping list 
-14. &#x2610; Whitespace from my input is trimmed
+14. &#x2611; Whitespace from my input is trimmed
 
 ### New recipe view
 #### As a user:
