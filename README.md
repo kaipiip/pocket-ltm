@@ -23,7 +23,7 @@ and Kotlin during my free time.
 1. &#x2611; I can view today's shopping list 
 2. &#x2611; I can list items to the shopping list 
 3. &#x2611; I can check items off of the shopping list 
-4. &#x2610; I can remove items from the shopping list
+4. &#x2611; I can remove items from the shopping list
 5. &#x2610; I can empty the shopping list
 6. &#x2611; I can close the app and re-open it with same items on the shopping list as there were before closing it
 7. &#x2610; I can navigate between different views and the app remembers my shopping list
