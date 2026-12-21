@@ -27,13 +27,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxColors
 import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.Typography
@@ -45,10 +50,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import fi.kaipiip.pocketltm.R
 import fi.kaipiip.pocketltm.model.ItemEvent
 import fi.kaipiip.pocketltm.model.ItemState
 import fi.kaipiip.pocketltm.model.ListItem
@@ -62,8 +69,8 @@ fun ShoppingList(
     state: ItemState,
     onEvent: (ItemEvent) -> Unit
 ) {
-    val listSize = 20 // Amount of rows visible on screen
-    val listHeight = 20 * 27 // LazyColumn size
+    val listSize = 18 // Amount of rows visible on screen
+    val listHeight = listSize * 27 // LazyColumn size
     val foldedHeight = 11 * 27 //TODO(Opening keyboard shrinks column so, that top of list stays visible)
 
     LazyColumn(
@@ -136,34 +143,60 @@ private fun CreateItemRow(
             .selectable(selected = false, enabled = true, onClick = {
                 selected = !selected
             }),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
     )
     {
-        Checkbox(
-            checked = item.completion,
-            onCheckedChange = { checked ->
-                onEvent(ItemEvent.UpdateCompletion(item = item, completion = checked))
-            },
-            colors = CheckboxDefaults.colors(
-                checkedCheckmarkColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                uncheckedCheckmarkColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                checkedBoxColor = MaterialTheme.colorScheme.secondaryContainer,
-                uncheckedBoxColor = MaterialTheme.colorScheme.secondaryContainer,
-                disabledCheckedBoxColor = MaterialTheme.colorScheme.secondaryContainer,
-                disabledUncheckedBoxColor = MaterialTheme.colorScheme.secondaryContainer,
-                disabledIndeterminateBoxColor = MaterialTheme.colorScheme.secondaryContainer,
-                checkedBorderColor = MaterialTheme.colorScheme.outline,
-                uncheckedBorderColor = MaterialTheme.colorScheme.outline,
-                disabledBorderColor = MaterialTheme.colorScheme.outline,
-                disabledUncheckedBorderColor = MaterialTheme.colorScheme.outline,
-                disabledIndeterminateBorderColor = MaterialTheme.colorScheme.outline
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        )
+        {
+            Checkbox(
+                checked = item.completion,
+                onCheckedChange = { checked ->
+                    onEvent(ItemEvent.UpdateCompletion(item = item, completion = checked))
+                },
+                colors = CheckboxDefaults.colors(
+                    checkedCheckmarkColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    uncheckedCheckmarkColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    checkedBoxColor = MaterialTheme.colorScheme.secondaryContainer,
+                    uncheckedBoxColor = MaterialTheme.colorScheme.secondaryContainer,
+                    disabledCheckedBoxColor = MaterialTheme.colorScheme.secondaryContainer,
+                    disabledUncheckedBoxColor = MaterialTheme.colorScheme.secondaryContainer,
+                    disabledIndeterminateBoxColor = MaterialTheme.colorScheme.secondaryContainer,
+                    checkedBorderColor = MaterialTheme.colorScheme.outline,
+                    uncheckedBorderColor = MaterialTheme.colorScheme.outline,
+                    disabledBorderColor = MaterialTheme.colorScheme.outline,
+                    disabledUncheckedBorderColor = MaterialTheme.colorScheme.outline,
+                    disabledIndeterminateBorderColor = MaterialTheme.colorScheme.outline
+                )
             )
-        )
-        Text(text = item.title,
-            style = MaterialTheme.typography.bodyLarge,
-            color = fontColor,
-            textDecoration = decoration,
-            fontStyle = fontStyle
-        )
+            Text(
+                text = item.title,
+                style = MaterialTheme.typography.bodyLarge,
+                color = fontColor,
+                textDecoration = decoration,
+                fontStyle = fontStyle
+            )
+        }
+        if(selected){
+            IconButton(
+                onClick = {
+                    onEvent(ItemEvent.DeleteItem(item))
+                },
+                modifier = Modifier.size(30.dp),
+                colors = IconButtonColors(
+                    Color.Transparent,
+                    MaterialTheme.colorScheme.onTertiary,
+                    Color.Transparent,
+                    Color.Transparent
+                    )
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.delete_x_icon),
+                    contentDescription = "Remove item"
+                )
+            }
+        }
     }
 }
