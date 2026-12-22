@@ -36,6 +36,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+/**
+ * Creates a legend with view title, for example "Today's shopping list",
+ * and the colored box at the top of the view.
+ * @param text view title
+ * */
 @Composable
 fun CreateViewLegend(text: String, modifier: Modifier = Modifier){
     /*Top color bar*/

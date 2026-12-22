@@ -21,5 +21,33 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.ui.view.components
 
-class AppButtons {
+import fi.kaipiip.pocketltm.R
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.painterResource
+import fi.kaipiip.pocketltm.model.ItemEvent
+import fi.kaipiip.pocketltm.model.ItemState
+
+@Composable
+fun emptyListButton(
+  state: ItemState,
+  onEvent: ItemEvent
+){
+    Button(
+        onClick = {
+            // TODO()
+        }
+    ) {
+        Icon(
+            painter = painterResource(id = R.drawable.empty_list_icon),
+            contentDescription = "Empty list contents"
+        )
+        Text(
+            text = "Empty list",
+            style = MaterialTheme.typography.labelSmall
+        )
+    }
 }

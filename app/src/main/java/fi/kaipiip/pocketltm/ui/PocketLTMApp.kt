@@ -33,15 +33,15 @@ fun PocketLTMApp (
     onEvent: (ItemEvent) -> Unit
 ){
     PocketLTMAppContent(
-        pocketLTMHomeUIState = state,
+        pocketLTMUIState = state,
         onEvent = onEvent
     )
 }
 
 @Composable
 fun PocketLTMAppContent(
-    pocketLTMHomeUIState: ItemState,
+    pocketLTMUIState: ItemState,
     onEvent: (ItemEvent) -> Unit
 ){
-    ShoppingListScreen(state = pocketLTMHomeUIState, onEvent = onEvent)
+    ShoppingListScreen(state = pocketLTMUIState, onEvent = onEvent)
 }

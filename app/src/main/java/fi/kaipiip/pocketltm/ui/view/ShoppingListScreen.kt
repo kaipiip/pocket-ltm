@@ -40,6 +40,11 @@ import fi.kaipiip.pocketltm.ui.view.components.AddTextField
 import fi.kaipiip.pocketltm.ui.view.components.CreateViewLegend
 import fi.kaipiip.pocketltm.ui.view.components.ShoppingList
 
+/**
+ * Composes Screen for Today's shopping list
+ * @param state ListItem state
+ * @param onEvent Event handler
+ * */
 @Composable
 fun ShoppingListScreen(
     state: ItemState,

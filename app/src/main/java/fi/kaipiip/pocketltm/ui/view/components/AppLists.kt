@@ -49,6 +49,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -62,20 +63,22 @@ import fi.kaipiip.pocketltm.model.ListItem
 
 /**
  * Composes shopping list to main view
- * @param state
+ * @param state ListItem state
+ * @param onEvent Event handler
  * */
 @Composable
 fun ShoppingList(
     state: ItemState,
     onEvent: (ItemEvent) -> Unit
 ) {
-    val listSize = 18 // Amount of rows visible on screen
-    val listHeight = listSize * 27 // LazyColumn size
+    val listSize = 15 // Amount of rows visible on screen
+    val listHeight = listSize * 31 // LazyColumn size
     val foldedHeight = 11 * 27 //TODO(Opening keyboard shrinks column so, that top of list stays visible)
 
     LazyColumn(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(MaterialTheme.shapes.small)
             .height(listHeight.dp)
             .padding(0.dp, 0.dp, 0.dp, 5.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -89,7 +92,7 @@ fun ShoppingList(
                 Row(
                     modifier = Modifier
                         .background(MaterialTheme.colorScheme.primaryContainer)
-                        .height(25.dp)
+                        .height(28.dp)
                         .fillMaxWidth()
                 ){}
             }
@@ -101,6 +104,7 @@ fun ShoppingList(
  * Composes one row for a ListItem to LazyColumn. Each row has
  * a checkbox and item's title(String).
  * @param item ListItem
+ * @param onEvent Event handler
  * */
 @Composable
 private fun CreateItemRow(
@@ -138,7 +142,7 @@ private fun CreateItemRow(
     Row(
         modifier = Modifier
             .background(bgColor)
-            .height(25.dp)
+            .height(28.dp)
             .fillMaxWidth()
             .selectable(selected = false, enabled = true, onClick = {
                 selected = !selected
