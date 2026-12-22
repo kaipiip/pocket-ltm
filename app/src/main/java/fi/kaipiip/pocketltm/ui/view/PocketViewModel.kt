@@ -31,11 +31,11 @@ import kotlinx.coroutines.launch
 /**
  * ViewModel for Android application.
  * Calls Data Access Objects functions to access database.
- * @param dao ItemsDao = ListItem's dao
+ * @param dao PocketDao = PocketLTM's dao
  * */
 @OptIn(ExperimentalCoroutinesApi::class)
 class PocketViewModel(
-    private val dao: ItemsDao
+    private val dao: PocketDao
 ): ViewModel()
 {
     // Initializing state
@@ -111,6 +111,11 @@ class PocketViewModel(
             }
             is ItemEvent.SortItems -> {
                 _sortType.value = event.sortType
+            }
+            is ItemEvent.DeleteAllItems -> {
+                viewModelScope.launch {
+                    dao.deleteAllItems()
+                }
             }
         }
     }

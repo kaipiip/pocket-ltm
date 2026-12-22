@@ -72,15 +72,14 @@ fun ShoppingList(
     onEvent: (ItemEvent) -> Unit
 ) {
     val listSize = 15 // Amount of rows visible on screen
-    val listHeight = listSize * 31 // LazyColumn size
+    val listHeight = listSize * 30 // LazyColumn size
     val foldedHeight = 11 * 27 //TODO(Opening keyboard shrinks column so, that top of list stays visible)
 
     LazyColumn(
         modifier = Modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.small)
-            .height(listHeight.dp)
-            .padding(0.dp, 0.dp, 0.dp, 5.dp),
+            .height(listHeight.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ){
         items(state.items){ item ->

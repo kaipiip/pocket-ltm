@@ -39,6 +39,7 @@ import fi.kaipiip.pocketltm.model.ItemState
 import fi.kaipiip.pocketltm.ui.view.components.AddTextField
 import fi.kaipiip.pocketltm.ui.view.components.CreateViewLegend
 import fi.kaipiip.pocketltm.ui.view.components.ShoppingList
+import fi.kaipiip.pocketltm.ui.view.components.EmptyListButton
 
 /**
  * Composes Screen for Today's shopping list
@@ -54,7 +55,8 @@ fun ShoppingListScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .safeContentPadding()
+                .safeContentPadding(),
+            verticalArrangement = Arrangement.Top
         ) {
             CreateViewLegend("TODAY'S SHOPPING LIST")
             Column(
@@ -64,9 +66,10 @@ fun ShoppingListScreen(
                     .imePadding()
                     .verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Top
+                verticalArrangement = Arrangement.spacedBy(5.dp)
             ) {
                 ShoppingList(state, onEvent)
+                EmptyListButton(onEvent)
                 AddTextField(state, onEvent, "Add new item")
             }
         }

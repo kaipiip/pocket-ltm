@@ -22,8 +22,9 @@
 package fi.kaipiip.pocketltm.database
 
 import androidx.room3.*
-import fi.kaipiip.pocketltm.model.ItemsDao
+import fi.kaipiip.pocketltm.model.PocketDao
 import fi.kaipiip.pocketltm.model.ListItem
+import fi.kaipiip.pocketltm.model.ItemList
 
 /**
  * App database instance with Room3 -library.
@@ -34,5 +35,5 @@ import fi.kaipiip.pocketltm.model.ListItem
     version = 1
 )
 abstract class PocketDatabase: RoomDatabase() {
-    abstract val dao: ItemsDao
+    abstract val dao: PocketDao
 }
