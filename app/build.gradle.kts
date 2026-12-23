@@ -46,6 +46,9 @@ android {
         kotlinCompilerExtensionVersion = "1.4.5"
     }
 }
+tasks.withType<Test>().configureEach {
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
+}
 
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
@@ -58,6 +61,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.material3)
     testImplementation(libs.junit)
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
+    testImplementation("androidx.sqlite:sqlite-bundled:2.7.1")
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -66,5 +71,6 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     implementation("androidx.room3:room3-runtime:3.0.3")
+    testImplementation("androidx.room3:room3-testing:3.0.3")
     ksp("androidx.room3:room3-compiler:3.0.3")
 }

@@ -21,22 +21,46 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm
 
+import androidx.room3.*
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import fi.kaipiip.pocketltm.database.PocketDatabase
 import fi.kaipiip.pocketltm.model.ListItem
+import fi.kaipiip.pocketltm.model.PocketDao
+import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.test.runTest
+import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Test
 
-import org.junit.Assert.*
+import org.junit.Before
 
 /**
- * Unit tests for ItemsList -object
+ * Unit tests for PocketDao
  */
-class ItemsListUnitTest {
+class PocketDaoUnitTest {
+    private lateinit var db: PocketDatabase
+    private lateinit var dao: PocketDao
+
+    @Before
+    fun setUp() {
+        db = Room.inMemoryDatabaseBuilder<PocketDatabase>()
+            .setDriver(BundledSQLiteDriver())
+            .build()
+        dao = db.dao
+    }
+
+    @After
+    fun tearDown() {
+        db.close()
+    }
+
     @Test
-    fun exampleAddition_isCorrect() {
-//        val shoppinglist = ItemsList
-//        val listItem = ListItem(title = "milk")
-//        shoppinglist.addItem(listItem)
-//        assertEquals(1, shoppinglist.getItems().size)
-        assertEquals(3, 1+2)
+    fun addItem_correctly() = runTest{
+        val item = ListItem("Greek yoghurt")
+        dao.upsertItem(item)
+
+        val items = dao.getListItems().toList()
+        assertEquals(1, items.size)
     }
     /*
     @Test

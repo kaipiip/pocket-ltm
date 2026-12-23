@@ -21,12 +21,7 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.model
 
-import androidx.room3.Dao
-import androidx.room3.Delete
-import androidx.room3.DeleteTable
-import androidx.room3.Query
-import androidx.room3.Transaction
-import androidx.room3.Upsert
+import androidx.room3.*
 import kotlinx.coroutines.flow.Flow
 
 /**
