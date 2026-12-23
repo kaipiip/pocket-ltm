@@ -21,73 +21,27 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.ui
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeContentPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import fi.kaipiip.pocketltm.ui.view.PocketLTMHomeUIState
-import fi.kaipiip.pocketltm.ui.view.components.CreateViewLegend
-import fi.kaipiip.pocketltm.ui.view.components.SimpleListView
-import fi.kaipiip.pocketltm.ui.view.components.AddTextField
+import fi.kaipiip.pocketltm.model.ItemEvent
+import fi.kaipiip.pocketltm.model.ItemState
+import fi.kaipiip.pocketltm.ui.view.ShoppingListScreen
+
 
 @Composable
 fun PocketLTMApp (
-    pocketLTMHomeUIState: PocketLTMHomeUIState
+    state: ItemState,
+    onEvent: (ItemEvent) -> Unit
 ){
     PocketLTMAppContent(
-        pocketLTMHomeUIState = pocketLTMHomeUIState
+        pocketLTMUIState = state,
+        onEvent = onEvent
     )
 }
 
 @Composable
 fun PocketLTMAppContent(
-    modifier: Modifier = Modifier,
-    pocketLTMHomeUIState: PocketLTMHomeUIState
+    pocketLTMUIState: ItemState,
+    onEvent: (ItemEvent) -> Unit
 ){
-    Surface(
-        modifier = modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .safeContentPadding()
-        ) {
-            CreateViewLegend("TODAY'S SHOPPING LIST")
-
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(25.dp, 0.dp)
-                    .imePadding()
-                    .verticalScroll(rememberScrollState()),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Top
-            ) {
-
-                SimpleListView(pocketLTMHomeUIState.list)
-                AddTextField(pocketLTMHomeUIState.list, "Add new item")
-            }
-        }
-    }
+    ShoppingListScreen(state = pocketLTMUIState, onEvent = onEvent)
 }

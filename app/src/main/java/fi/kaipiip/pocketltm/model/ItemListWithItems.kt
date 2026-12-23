@@ -19,30 +19,17 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm.ui.view
+package fi.kaipiip.pocketltm.model
 
-import androidx.lifecycle.ViewModel
-import fi.kaipiip.pocketltm.model.ItemsList
-import fi.kaipiip.pocketltm.model.ListItem
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
+import androidx.room3.Embedded
+import androidx.room3.Junction
+import androidx.room3.Relation
 
-class PocketLTMHomeViewModel : ViewModel() {
-    private val _uiState = MutableStateFlow(PocketLTMHomeUIState(loading = true))
-    val uiState: StateFlow<PocketLTMHomeUIState> = _uiState
-
-    init {
-        initList()
-    }
-
-    private fun initList(){
-        val list = ItemsList // TODO: load saved list  from file
-        _uiState.value = PocketLTMHomeUIState(list = list)
-    }
-
-}
-data class PocketLTMHomeUIState(
-    val list: ItemsList = ItemsList,
-    val loading: Boolean = false,
-    val error: String? = null
+data class ItemListWithItems(
+    @Embedded val list: ItemList,
+    @Relation(
+        parentColumns = ["listId"],
+        entityColumns = ["itemId"],
+        associateBy = Junction(ListAndItemCrossRef::class)
+    ) val items: List<ListItem>
 )

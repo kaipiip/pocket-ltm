@@ -21,49 +21,93 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.ui.view.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
-import fi.kaipiip.pocketltm.model.ItemsList
+import fi.kaipiip.pocketltm.R
+import fi.kaipiip.pocketltm.model.ItemEvent
+import fi.kaipiip.pocketltm.model.ItemState
 
 /**
  * Creates OutlinedTextField with parameter String as label.
- * Input is added to specified ItemsList
- * @param list ItemsList which receives text field input
+ * Text input creates new ListItem and adds it to PocketDatabase
  * @param label String used as text field's label
  * */
 @Composable
-fun AddTextField(list: ItemsList, label: String){
-
-    // TODO: Input handling
-    // TODO: Visual modifications
-    // TODO: Error colorings, validation
-    // TODO: Error message to label
-    // TODO: request focus
-    OutlinedTextField(
-        state = rememberTextFieldState(),
-        label = { Text(label) },
+fun AddTextField(
+    state: ItemState,
+    onEvent: (ItemEvent) -> Unit,
+    label: String
+){
+    // TODO(Error colorings, validation)
+    // TODO(Error message to label)
+    // TODO(request focus)
+    // TODO(Pressing enter adds item to shopping list)
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(0.dp, 0.dp, 0.dp,5.dp),
-        lineLimits = TextFieldLineLimits.SingleLine,
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-            focusedTextColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            unfocusedContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
-            unfocusedTextColor = MaterialTheme.colorScheme.onTertiaryContainer,
-            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-            focusedBorderColor = MaterialTheme.colorScheme.outline,
-            focusedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            unfocusedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-        ),
-    )
+            .clip(MaterialTheme.shapes.extraSmall)
+            .background(
+                MaterialTheme.colorScheme.secondary),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(20.dp)
+    ) {
+        OutlinedTextField(
+            value = state.title,
+            onValueChange = {
+                onEvent(ItemEvent.SetTitle(it))
+            },
+            label = {
+                Text(label, fontStyle = FontStyle.Italic)
+            },
+            singleLine = true,
+            modifier = Modifier
+                .padding(5.dp, 0.dp, 0.dp, 5.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                focusedTextColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                unfocusedContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                unfocusedTextColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                unfocusedBorderColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                focusedBorderColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                focusedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                unfocusedLabelColor = MaterialTheme.colorScheme.onTertiaryContainer
+            ),
+        )
+        IconButton(
+            modifier = Modifier
+                .size(30.dp),
+            colors = IconButtonColors(
+                MaterialTheme.colorScheme.secondary,
+                MaterialTheme.colorScheme.onSecondary,
+                MaterialTheme.colorScheme.secondaryContainer,
+                MaterialTheme.colorScheme.onSecondaryContainer
+            ),
+            onClick = {
+                onEvent(ItemEvent.SaveItem)
+            }
+        ) {
+            Icon(
+                painter = painterResource(id = R.drawable.add_icon),
+                contentDescription = "Add item"
+            )
+        }
+    }
 }

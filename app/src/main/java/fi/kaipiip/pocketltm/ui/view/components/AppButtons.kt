@@ -21,5 +21,63 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.ui.view.components
 
-class AppButtons {
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import fi.kaipiip.pocketltm.R
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import fi.kaipiip.pocketltm.model.ItemEvent
+
+/**
+ * Composes a button with functionality to empty a list of
+ * all of its items.
+ * @param onEvent Event handler
+ * */
+@Composable
+fun EmptyListButton(
+  onEvent: (ItemEvent) -> Unit
+){
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(40.dp)
+            .clip(MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.secondary)
+            .clickable(
+                enabled = true,
+                onClick = {
+                    onEvent(ItemEvent.DeleteAllItems)
+                }
+            ),
+        contentAlignment = Alignment.CenterStart
+    ) {
+        Icon(
+            painter = painterResource(id = R.drawable.empty_list_icon),
+            contentDescription = "Empty list contents",
+            modifier = Modifier
+                .size(35.dp)
+                .padding(5.dp, 0.dp, 0.dp, 0.dp),
+            tint = MaterialTheme.colorScheme.onSecondary
+        )
+        Text(
+            text = "Empty list",
+            style = MaterialTheme.typography.labelSmall,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+            color = MaterialTheme.colorScheme.onSecondary
+        )
+    }
 }

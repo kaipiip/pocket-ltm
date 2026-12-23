@@ -69,7 +69,7 @@ val Typography = Typography(
         fontFamily = codeFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
-        lineHeight = 24.sp,
+        lineHeight = 20.sp,
         letterSpacing = 0.5.sp
     ),
     labelLarge = TextStyle(
@@ -77,6 +77,13 @@ val Typography = Typography(
         fontWeight = FontWeight.Normal,
         fontSize = 22.sp,
         lineHeight = 28.sp,
+        letterSpacing = 2.sp
+    ),
+    labelSmall = TextStyle(
+        fontFamily = staatlichesFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 18.sp,
+        lineHeight = 22.sp,
         letterSpacing = 2.sp
     )
 )
