@@ -51,9 +51,10 @@ fun ShoppingListScreen(
     state: ItemState,
     onEvent: (ItemEvent) -> Unit
 ) {
-    Scaffold() { padding ->
+    Scaffold() { innerPadding ->
         Column(
             modifier = Modifier
+                .padding(innerPadding)
                 .fillMaxSize()
                 .safeContentPadding(),
             verticalArrangement = Arrangement.Top

@@ -51,9 +51,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import fi.kaipiip.pocketltm.R
-import fi.kaipiip.pocketltm.model.item.ItemEvent
-import fi.kaipiip.pocketltm.model.item.ItemState
-import fi.kaipiip.pocketltm.model.item.ListItem
+import fi.kaipiip.pocketltm.model.item.*
 
 /**
  * Composes shopping list to main view

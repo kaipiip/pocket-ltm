@@ -33,19 +33,19 @@ interface PocketDao {
 
     /*----- ListItem ----------------------------------------------*/
     @Upsert
-    suspend fun upsertItem(listItem: ListItem)
-    @Delete
-    suspend fun deleteItem(listItem: ListItem)
+    suspend fun upsertListItem(listItem: ListItem)
     @Query("SELECT * FROM shopping_list ORDER BY id ASC")
-    fun getListItems(): Flow<List<ListItem>>
-    @Query("DELETE FROM shopping_list")
-    suspend fun deleteAllItems()
+    fun getListItemsSortedById(): Flow<List<ListItem>>
     @Query("SELECT * FROM shopping_list ORDER BY completion ASC")
     fun getListItemsSortedByCompletion(): Flow<List<ListItem>>
     @Query("SELECT * FROM shopping_list ORDER BY title ASC")
     fun getListItemsSortedByTitle(): Flow<List<ListItem>>
     @Query("UPDATE shopping_list SET completion = :completion WHERE id = :id")
-    suspend fun updateItemCompletion(id: Int, completion: Boolean)
+    suspend fun updateListItemCompletion(id: Int, completion: Boolean)
+    @Delete
+    suspend fun deleteListItem(listItem: ListItem)
+    @Query("DELETE FROM shopping_list")
+    suspend fun deleteAllListItems()
 //    @Query("SELECT itemId FROM ListAndItemCrossRef WHERE listId = :listId")
 //    suspend fun getItemIds(listId: Int): List<Int>
 //    @Query("DELETE FROM ListAndItemCrossRef WHERE listId = :listId")

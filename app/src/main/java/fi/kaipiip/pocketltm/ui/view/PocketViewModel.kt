@@ -24,6 +24,7 @@ package fi.kaipiip.pocketltm.ui.view
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import fi.kaipiip.pocketltm.data.database.PocketDao
+import fi.kaipiip.pocketltm.data.repository.PocketListItemRepositoryImpl
 import fi.kaipiip.pocketltm.model.*
 import fi.kaipiip.pocketltm.model.item.ItemEvent
 import fi.kaipiip.pocketltm.model.item.ItemState
@@ -39,17 +40,19 @@ import kotlinx.coroutines.launch
  * */
 @OptIn(ExperimentalCoroutinesApi::class)
 class PocketViewModel(
-    private val dao: PocketDao
+    dao: PocketDao
 ): ViewModel()
 {
+    private val repository = PocketListItemRepositoryImpl(dao)
+
     // Initializing state
     private val _sortType = MutableStateFlow(SortType.ID)
     private val _items = _sortType
         .flatMapLatest { sortType ->
             when(sortType) {
-                SortType.ID -> dao.getListItems()
-                SortType.TITLE -> dao.getListItemsSortedByTitle()
-                SortType.COMPLETION -> dao.getListItemsSortedByCompletion()
+                SortType.ID -> repository.getListItems()
+                SortType.TITLE -> repository.getListItemsSortedByTitle()
+                SortType.COMPLETION -> repository.getListItemsSortedByCompletion()
             }
         }
         .stateIn(viewModelScope,
@@ -83,7 +86,7 @@ class PocketViewModel(
                     completion = completion
                 )
                 viewModelScope.launch {
-                    dao.upsertItem(item)
+                    repository.upsertListItem(item)
                 }
                 _state.update { it.copy(
                     title = "",
@@ -92,7 +95,7 @@ class PocketViewModel(
             }
             is ItemEvent.DeleteItem -> {
                 viewModelScope.launch {
-                    dao.deleteItem(event.item)
+                    repository.deleteListItem(event.item)
                 }
             }
             is ItemEvent.SetTitle -> {
@@ -107,7 +110,7 @@ class PocketViewModel(
             }
             is ItemEvent.UpdateCompletion -> {
                 viewModelScope.launch {
-                    dao.updateItemCompletion(
+                    repository.updateListItemCompletion(
                         id = event.item.id,
                         completion = event.completion
                     )
@@ -118,7 +121,7 @@ class PocketViewModel(
             }
             is ItemEvent.DeleteAllItems -> {
                 viewModelScope.launch {
-                    dao.deleteAllItems()
+                    repository.deleteAllListItems()
                 }
             }
         }
