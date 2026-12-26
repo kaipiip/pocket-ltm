@@ -58,7 +58,7 @@ interface PocketDao {
 //    @Query("SELECT * FROM ItemList")
 //    suspend fun getListWithItems(): Flow<List<ItemListWithItems>>
 //    @Transaction
-//    suspend fun deleteListWithItems(list: ItemList,)
+//    suspend fun deleteListWithItems(list: ItemList)
 //    @Query("DELETE FROM ListAndItemCrossRef WHERE itemId = :itemId")
 //    suspend fun deleteLinksToChildItem(itemId: Int)
 }

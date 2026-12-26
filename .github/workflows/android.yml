@@ -19,14 +19,14 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
         
-    - name: Setup Gradle 9.9.3
+    - name: Setup Gradle 9.9.4
       uses: gradle/actions/setup-gradle@v6
       with:
-        gradle-version: '9.9.3'
+        gradle-version: '9.9.4'
         cache-provider: basic
         cache-cleanup: always
       
-    - name: Build with Gradle 9.9.3
+    - name: Build with Gradle 9.9.4
       run: gradle build
 
   unit_tests:
@@ -35,7 +35,7 @@ jobs:
 
     steps:
     - uses: actions/checkout@v6
-    - name: Unit tests with Gradle 9.9.3
+    - name: Unit tests with Gradle 9.9.4
       id: tests
       run: gradle test
 
@@ -52,7 +52,7 @@ jobs:
 
     steps:
     - uses: actions/checkout@v6
-    - name: Coverage report with Gradle 9.9.3
+    - name: Coverage report with Gradle 9.9.4
       id: tests
       run: gradle createDebugUnitTestCoverageReport
 
