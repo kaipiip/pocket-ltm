@@ -22,8 +22,8 @@
 package fi.kaipiip.pocketltm.ui
 
 import androidx.compose.runtime.Composable
-import fi.kaipiip.pocketltm.model.ItemEvent
-import fi.kaipiip.pocketltm.model.ItemState
+import fi.kaipiip.pocketltm.model.item.ItemEvent
+import fi.kaipiip.pocketltm.model.item.ItemState
 import fi.kaipiip.pocketltm.ui.view.ShoppingListScreen
 
 

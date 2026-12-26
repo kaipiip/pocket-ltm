@@ -19,7 +19,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm.model
+package fi.kaipiip.pocketltm.model.ingredient
 
 enum class Unit {
     G, KG, ML, DL, L, TSP, TBSP, PC, PORTION;

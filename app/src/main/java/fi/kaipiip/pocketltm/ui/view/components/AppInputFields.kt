@@ -42,8 +42,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import fi.kaipiip.pocketltm.R
-import fi.kaipiip.pocketltm.model.ItemEvent
-import fi.kaipiip.pocketltm.model.ItemState
+import fi.kaipiip.pocketltm.model.item.ItemEvent
+import fi.kaipiip.pocketltm.model.item.ItemState
 
 /**
  * Creates OutlinedTextField with parameter String as label.

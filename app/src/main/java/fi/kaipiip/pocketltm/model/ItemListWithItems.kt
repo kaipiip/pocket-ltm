@@ -24,6 +24,7 @@ package fi.kaipiip.pocketltm.model
 import androidx.room3.Embedded
 import androidx.room3.Junction
 import androidx.room3.Relation
+import fi.kaipiip.pocketltm.model.item.ListItem
 
 data class ItemListWithItems(
     @Embedded val list: ItemList,

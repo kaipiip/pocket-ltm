@@ -19,12 +19,10 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm.database
+package fi.kaipiip.pocketltm.data.database
 
 import androidx.room3.*
-import fi.kaipiip.pocketltm.model.PocketDao
-import fi.kaipiip.pocketltm.model.ListItem
-import fi.kaipiip.pocketltm.model.ItemList
+import fi.kaipiip.pocketltm.model.item.ListItem
 
 /**
  * App database instance with Room3 -library.

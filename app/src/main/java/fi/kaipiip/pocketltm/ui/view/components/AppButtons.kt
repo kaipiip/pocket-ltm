@@ -39,7 +39,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import fi.kaipiip.pocketltm.model.ItemEvent
+import fi.kaipiip.pocketltm.model.item.ItemEvent
 
 /**
  * Composes a button with functionality to empty a list of

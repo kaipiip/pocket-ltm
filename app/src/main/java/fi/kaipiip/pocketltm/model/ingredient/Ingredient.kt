@@ -19,11 +19,12 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm.model
+package fi.kaipiip.pocketltm.model.ingredient
 
 import androidx.room3.ColumnInfo
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
+import java.io.Serializable
 
 /**
  * A data class for Ingredients in Recipes
@@ -35,4 +36,4 @@ data class Ingredient (
     @ColumnInfo(name = "amount") val amount: Float,
     @ColumnInfo(name = "unit") val unit: Unit,
     @PrimaryKey(autoGenerate = true) val id: Int = 0
-): java.io.Serializable
+): Serializable

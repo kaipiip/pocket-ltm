@@ -26,22 +26,17 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxColors
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -52,14 +47,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import fi.kaipiip.pocketltm.R
-import fi.kaipiip.pocketltm.model.ItemEvent
-import fi.kaipiip.pocketltm.model.ItemState
-import fi.kaipiip.pocketltm.model.ListItem
+import fi.kaipiip.pocketltm.model.item.ItemEvent
+import fi.kaipiip.pocketltm.model.item.ItemState
+import fi.kaipiip.pocketltm.model.item.ListItem
 
 /**
  * Composes shopping list to main view
@@ -108,7 +102,7 @@ fun ShoppingList(
 @Composable
 private fun CreateItemRow(
     item: ListItem,
-    onEvent: (ItemEvent) -> Unit
+    onEvent: (ItemEvent) -> Unit,
 ){
     // Variable and values for row content changes
     var selected by remember { mutableStateOf(false) }
@@ -117,6 +111,7 @@ private fun CreateItemRow(
     var decoration = TextDecoration.None
     var fontStyle = FontStyle.Normal
 
+    // Visual context building by selection and item completion state
     if(selected) {
         bgColor = MaterialTheme.colorScheme.tertiary
         fontColor = MaterialTheme.colorScheme.onTertiary

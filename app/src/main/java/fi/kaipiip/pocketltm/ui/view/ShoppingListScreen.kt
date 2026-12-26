@@ -34,8 +34,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import fi.kaipiip.pocketltm.model.ItemEvent
-import fi.kaipiip.pocketltm.model.ItemState
+import fi.kaipiip.pocketltm.model.item.ItemEvent
+import fi.kaipiip.pocketltm.model.item.ItemState
 import fi.kaipiip.pocketltm.ui.view.components.AddTextField
 import fi.kaipiip.pocketltm.ui.view.components.CreateViewLegend
 import fi.kaipiip.pocketltm.ui.view.components.ShoppingList

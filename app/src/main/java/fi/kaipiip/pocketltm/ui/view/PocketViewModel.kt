@@ -23,7 +23,11 @@ package fi.kaipiip.pocketltm.ui.view
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import fi.kaipiip.pocketltm.data.database.PocketDao
 import fi.kaipiip.pocketltm.model.*
+import fi.kaipiip.pocketltm.model.item.ItemEvent
+import fi.kaipiip.pocketltm.model.item.ItemState
+import fi.kaipiip.pocketltm.model.item.ListItem
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
