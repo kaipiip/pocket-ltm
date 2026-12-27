@@ -19,43 +19,44 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm
+package fi.kaipiip.pocketltm.data.repository
 
-import fi.kaipiip.pocketltm.model.ItemsList
-import fi.kaipiip.pocketltm.model.ListItem
-import org.junit.Test
-
-import org.junit.Assert.*
+import fi.kaipiip.pocketltm.data.database.PocketDao
+import fi.kaipiip.pocketltm.model.item.ListItem
+import kotlinx.coroutines.flow.Flow
 
 /**
- * Unit tests for ItemsList -object
- */
-class ItemsListUnitTest {
-    @Test
-    fun addItem_isCorrect() {
-        val shoppinglist = ItemsList
-        val listItem = ListItem(title = "milk")
-        shoppinglist.addItem(listItem)
-        assertEquals(1, shoppinglist.getItems().size)
+ * Repository for accessing database PocketDatabase
+ * trough data access object PocketDao for ListItems
+ * */
+class PocketListItemRepositoryImpl(
+    private val dao: PocketDao
+): PocketListItemRepository {
+    override suspend fun upsertListItem(item: ListItem) {
+        dao.upsertListItem(item)
     }
-    @Test
-    fun addItem_empty() {
-        val shoppinglist = ItemsList
-        shoppinglist.addItem(listItem = ListItem(""))
-        assertEquals(0, shoppinglist.getItems().size)
+
+    override suspend fun deleteListItem(item: ListItem) {
+        dao.deleteListItem(item)
     }
-    @Test
-    fun addItem_whitespace() {
-        val shoppinglist = ItemsList
-        shoppinglist.addItem(listItem = ListItem("   "))
-        assertEquals(0, shoppinglist.getItems().size)
+
+    override fun getListItems(): Flow<List<ListItem>> {
+        return dao.getListItemsSortedById()
     }
-    @Test
-    fun removeItem_isCorrect() {
-        val shoppinglist = ItemsList
-        val listItem = ListItem(title = "milk")
-        shoppinglist.addItem(listItem)
-        shoppinglist.removeItem(listItem)
-        assertEquals(0, shoppinglist.getItems().size)
+
+    override suspend fun deleteAllListItems() {
+        dao.deleteAllListItems()
+    }
+
+    override fun getListItemsSortedByCompletion(): Flow<List<ListItem>> {
+        return dao.getListItemsSortedByCompletion()
+    }
+
+    override fun getListItemsSortedByTitle(): Flow<List<ListItem>> {
+        return dao.getListItemsSortedByTitle()
+    }
+
+    override suspend fun updateListItemCompletion(id: Int, completion: Boolean) {
+        dao.updateListItemCompletion(id, completion)
     }
 }

@@ -21,12 +21,15 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.model
 
+import androidx.room3.ColumnInfo
+import androidx.room3.Entity
+import androidx.room3.PrimaryKey
+
 /**
- * A data class for Ingredients on Recipes
+ * Data class for a List that holds ListItems
  * */
-data class Ingredient (
-    val title: String,
-    val completion: Boolean = false,
-    val amount: Float,
-    val unit: Unit
-)
+@Entity(tableName = "items_list")
+data class ItemList(
+    @ColumnInfo(name = "list_title") var listTitle: String,
+    @PrimaryKey(autoGenerate = true) val listId: Int = 0
+): java.io.Serializable

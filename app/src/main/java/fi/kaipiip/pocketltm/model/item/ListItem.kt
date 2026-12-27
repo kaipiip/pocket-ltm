@@ -19,13 +19,20 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm.model
+package fi.kaipiip.pocketltm.model.item
+
+import androidx.room3.ColumnInfo
+import androidx.room3.Entity
+import androidx.room3.PrimaryKey
+import java.io.Serializable
 
 
 /**
- * A data class for Items on Simple lists
+ * A data class for Items on simple lists like shopping list
  * */
+@Entity(tableName = "shopping_list")
 data class ListItem (
-    val title: String,
-    val completion: Boolean = false
-)
+    @ColumnInfo(name = "title") var title: String,
+    @ColumnInfo(name = "completion") var completion: Boolean = false,
+    @PrimaryKey(autoGenerate = true) val id: Int = 0
+): Serializable

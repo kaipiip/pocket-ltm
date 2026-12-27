@@ -19,8 +19,16 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm.model
+package fi.kaipiip.pocketltm.model.item
 
-enum class Unit {
-    G, KG, ML, DL, L, TSP, TBSP, PC, PORTION
+import fi.kaipiip.pocketltm.model.SortType
+
+sealed interface ItemEvent {
+    object SaveItem: ItemEvent
+    data class SetTitle(val title: String): ItemEvent
+    data class SetCompletion(val completion: Boolean): ItemEvent
+    data class SortItems(val sortType: SortType): ItemEvent
+    data class DeleteItem(val item: ListItem): ItemEvent
+    data class UpdateCompletion(val item: ListItem, val completion: Boolean): ItemEvent
+    object DeleteAllItems: ItemEvent
 }

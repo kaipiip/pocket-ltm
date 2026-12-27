@@ -35,7 +35,7 @@ private val DarkColorScheme = darkColorScheme(
     primary = C30,
     primaryContainer = C50,
     onPrimary = C100,
-    onPrimaryContainer = C100,
+    onPrimaryContainer = C20,
     secondary = C20,
     secondaryContainer = C30,
     onSecondary = C90,
@@ -69,7 +69,7 @@ private val LightColorScheme = lightColorScheme(
     tertiary = C30,
     tertiaryContainer = C100,
     onTertiary = C100,
-    onTertiaryContainer = C20,
+    onTertiaryContainer = C60,
     error = Err30,
     errorContainer = Err50,
     onError = PureWhite,
@@ -97,6 +97,7 @@ fun PocketLTMTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
-        content = content
+        content = content,
+        shapes = Shapes
     )
 }

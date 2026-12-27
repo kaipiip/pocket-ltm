@@ -1,5 +1,8 @@
 ignore:
-  - "app/src/main/java/fi/kaipiip/pocketltm/ui/theme/Theme.kt"
-  - "app/src/main/java/fi/kaipiip/pocketltm/ui/theme/Color.kt"
-  - "app/src/main/java/fi/kaipiip/pocketltm/ui/theme/Type.kt"
-  - "app/src/main/java/fi/kaipiip/pocketltm/ui/view/"
+  - "app/src/main/java/fi/kaipiip/pocketltm/ui/theme/"
+  - "app/src/main/java/fi/kaipiip/pocketltm/ui/MainActivity.kt"
+  - "app/src/main/java/fi/kaipiip/pocketltm/ui/PocketLTMApp.kt"
+  - "app/src/main/java/fi/kaipiip/pocketltm/ui/view/components/"
+  - "app/src/main/java/fi/kaipiip/pocketltm/ui/view/ShoppingListScreen.kt"
+  - "app/src/main/java/fi/kaipiip/pocketltm/model/ingredient/"
+  - "app/src/main/java/fi/kaipiip/pocketltm/data/"
