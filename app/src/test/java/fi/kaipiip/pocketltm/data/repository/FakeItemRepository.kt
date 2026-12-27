@@ -21,10 +21,14 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.data.repository
 
+import fi.kaipiip.pocketltm.model.SortType
 import fi.kaipiip.pocketltm.model.item.ListItem
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
+/**
+ * Fake PocketListItemRepository for Unit Testing
+ * */
 class FakeItemRepository : PocketListItemRepository {
     private val items = mutableListOf<ListItem>()
 
@@ -37,7 +41,7 @@ class FakeItemRepository : PocketListItemRepository {
     }
 
     override fun getListItems(): Flow<List<ListItem>> {
-        return flow { emit(items) }
+        return flow { emit(items.sortedBy { it.id }) }
     }
 
     override suspend fun deleteAllListItems() {
@@ -45,14 +49,23 @@ class FakeItemRepository : PocketListItemRepository {
     }
 
     override fun getListItemsSortedByCompletion(): Flow<List<ListItem>> {
-        TODO("Not yet implemented")
+        return flow { emit(items.sortedBy { it.completion }) }
     }
 
     override fun getListItemsSortedByTitle(): Flow<List<ListItem>> {
-        TODO("Not yet implemented")
+        return flow { emit(items.sortedBy { it.title }) }
     }
 
     override suspend fun updateListItemCompletion(id: Int, completion: Boolean) {
-        TODO("Not yet implemented")
+        val index = items.indexOf(items.find { it.id == id })
+        items[index].completion = completion
+    }
+
+    fun sortItems(sortType: SortType){
+        when(sortType){
+            SortType.COMPLETION -> items.sortBy { it.completion }
+            SortType.TITLE -> items.sortBy { it.title }
+            SortType.ID -> items.sortBy { it.id }
+        }
     }
 }
