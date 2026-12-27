@@ -35,7 +35,7 @@ import kotlinx.coroutines.launch
 
 /**
  * ViewModel for Android application.
- * Calls Data Access Objects functions to access database.
+ * Calls repository functions to access database.
  * @param dao PocketDao = PocketLTM's dao
  * */
 @OptIn(ExperimentalCoroutinesApi::class)
