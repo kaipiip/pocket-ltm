@@ -23,28 +23,29 @@ package fi.kaipiip.pocketltm.ui.view
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import fi.kaipiip.pocketltm.data.database.PocketDao
-import fi.kaipiip.pocketltm.data.repository.PocketListItemRepositoryImpl
+import fi.kaipiip.pocketltm.data.repository.PocketListItemRepository
 import fi.kaipiip.pocketltm.model.*
 import fi.kaipiip.pocketltm.model.item.ItemEvent
 import fi.kaipiip.pocketltm.model.item.ItemState
 import fi.kaipiip.pocketltm.model.item.ListItem
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
 /**
  * ViewModel for Android application.
  * Calls repository functions to access database.
- * @param dao PocketDao = PocketLTM's dao
+ * @param repository PocketListItemRepository which is used to call Dao functions
  * */
 @OptIn(ExperimentalCoroutinesApi::class)
 class PocketViewModel(
-    dao: PocketDao
+    private val repository: PocketListItemRepository
 ): ViewModel()
 {
-    private val repository = PocketListItemRepositoryImpl(dao)
-
     // Initializing state
     private val _sortType = MutableStateFlow(SortType.ID)
     private val _items = _sortType

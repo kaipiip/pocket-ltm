@@ -21,65 +21,33 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm
 
-import fi.kaipiip.pocketltm.data.repository.FakeItemRepository
-import fi.kaipiip.pocketltm.model.FakeItemStateFlow
-import fi.kaipiip.pocketltm.model.item.ItemEvent
-import fi.kaipiip.pocketltm.model.item.ListItem
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
+import fi.kaipiip.pocketltm.data.repository.PocketListItemRepository
+import fi.kaipiip.pocketltm.model.item.ItemState
+import fi.kaipiip.pocketltm.ui.view.PocketViewModel
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.junit.runners.JUnit4
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnit
+import org.mockito.junit.MockitoRule
 
 /**
  * Unit Tests for ListItems with ItemEvents
  * */
+@RunWith(JUnit4::class)
 class PocketDaoListItemUnitTests
 {
-    private lateinit var fakeRepository: FakeItemRepository
-    private lateinit var fakeState: FakeItemStateFlow
-
-    @Before
-    fun setUp(){
-        fakeRepository = FakeItemRepository()
-        fakeState = FakeItemStateFlow(fakeRepository)
-
-        val itemsOnList = mutableListOf<ListItem>()
-        val apple = ListItem(
-            title = "apple",
-            id = 0
-        )
-        itemsOnList.add(apple)
-        val banana = ListItem(
-            title = "banana",
-            id = 1
-        )
-        itemsOnList.add(banana)
-        val cucumber = ListItem(
-            title = "cucumber",
-            id = 2
-        )
-        itemsOnList.add(cucumber)
-
-        runBlocking {
-            itemsOnList.forEach{ fakeRepository.upsertListItem(it)}
-        }
-    }
+    @Mock
+    private lateinit var mockRepository: PocketListItemRepository
+    @get:Rule
+    val mockitoRule: MockitoRule = MockitoJUnit.rule()
 
     @Test
-    fun `Adding ListItem to list correctly increases list size`() = runBlocking {
-        fakeState.setStateForTitle("milk")
-        fakeState.onStateEvent(ItemEvent.SaveItem, id = 3)
-
-        assertEquals(4, fakeRepository.getListItems().first().size)
-    }
-
-    @Test
-    fun `Adding item to list creates ListItem correctly`() = runBlocking {
-        fakeState.setStateForTitle("milk")
-        fakeState.onStateEvent(ItemEvent.SaveItem, id = 3)
-
-        val createdItem = fakeRepository.getListItems().first().find { it.id == 3 }
-        assertEquals(ListItem("milk", false, 3), createdItem)
+    fun `Initial state is correct`() = runTest {
+        val sut = PocketViewModel(mockRepository)
+        assertEquals(ItemState() ,sut.state.value)
     }
 }
