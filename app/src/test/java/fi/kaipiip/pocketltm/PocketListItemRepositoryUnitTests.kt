@@ -21,33 +21,38 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm
 
+import fi.kaipiip.pocketltm.data.database.PocketDao
 import fi.kaipiip.pocketltm.data.repository.PocketListItemRepository
-import fi.kaipiip.pocketltm.model.item.ItemState
-import fi.kaipiip.pocketltm.ui.view.PocketViewModel
+import fi.kaipiip.pocketltm.data.repository.PocketListItemRepositoryImpl
+import fi.kaipiip.pocketltm.model.item.ListItem
+import io.mockk.mockk
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Rule
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.JUnit4
-import org.mockito.Mock
-import org.mockito.junit.MockitoJUnit
-import org.mockito.junit.MockitoRule
 
 /**
  * Unit Tests for ListItems with ItemEvents
  * */
 @RunWith(JUnit4::class)
-class PocketDaoListItemUnitTests
+class PocketListItemRepositoryUnitTests
 {
-    @Mock
-    private lateinit var mockRepository: PocketListItemRepository
-    @get:Rule
-    val mockitoRule: MockitoRule = MockitoJUnit.rule()
+    private val mockPocketDao = FakePocketDao()
+    private lateinit var repository: PocketListItemRepository
+
+    @Before
+    fun setUp(){
+        repository = PocketListItemRepositoryImpl(mockPocketDao)
+    }
 
     @Test
-    fun `Initial state is correct`() = runTest {
-        val sut = PocketViewModel(mockRepository)
-        assertEquals(ItemState() ,sut.state.value)
+    fun `Upserting item increases list size correctly`() = runTest {
+        val item = ListItem("apple")
+        repository.upsertListItem(item)
+
+        assertEquals(1, repository.getListItems().first().size)
     }
 }
