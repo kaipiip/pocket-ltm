@@ -23,6 +23,7 @@ package fi.kaipiip.pocketltm
 
 import fi.kaipiip.pocketltm.data.repository.PocketListItemRepository
 import fi.kaipiip.pocketltm.data.repository.PocketListItemRepositoryImpl
+import fi.kaipiip.pocketltm.fakes.FakePocketDao
 import fi.kaipiip.pocketltm.model.item.ListItem
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.toList
@@ -83,7 +84,7 @@ class PocketListItemRepositoryUnitTests
         val item = item3
         repository.upsertListItem(item)
 
-        val actualItem = repository.getListItems().first().get(2)
+        val actualItem = repository.getListItems().first()[2]
 
         assertEquals(item.title, actualItem.title)
         assertEquals(item.completion, actualItem.completion)
@@ -97,7 +98,7 @@ class PocketListItemRepositoryUnitTests
 
         // getListItems() sorts list contents by id value, and default id is 0.
         // Because of this item0 has id = 0, so it will be the first item in the list.
-        val actualItem = repository.getListItems().first().get(0)
+        val actualItem = repository.getListItems().first()[0]
         // In app Room autogenerates id for each item.
 
         assertEquals(item.title, actualItem.title)
@@ -107,7 +108,7 @@ class PocketListItemRepositoryUnitTests
 
     @Test
     fun `Deleting item removes correct item`() = runTest {
-        val itemToDelete = repository.getListItems().first().get(0)
+        val itemToDelete = repository.getListItems().first()[0]
         repository.deleteListItem(itemToDelete)
 
         assertEquals(1, repository.getListItems().toList().size)
@@ -156,7 +157,7 @@ class PocketListItemRepositoryUnitTests
 
     @Test
     fun `ListItem completion value change updates correctly`() = runTest {
-        val item = repository.getListItems().first().get(0)
+        val item = repository.getListItems().first()[0]
 
         repository.updateListItemCompletion(item.id, true)
         assertEquals(true, item.completion)
