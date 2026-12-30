@@ -1,0 +1,116 @@
+// MIT License
+//
+// Copyright (c) 2026 Kaisa Reini
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+package fi.kaipiip.pocketltm
+
+import app.cash.turbine.test
+import fi.kaipiip.pocketltm.data.repository.PocketListItemRepository
+import fi.kaipiip.pocketltm.fakes.FakePocketListItemRepository
+import fi.kaipiip.pocketltm.ui.view.PocketViewModel
+import fi.kaipiip.pocketltm.model.item.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.Assert.assertEquals
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TestWatcher
+import org.junit.runner.Description
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class MainDispatcherRule(
+    val dispatcher: TestDispatcher = StandardTestDispatcher()
+) : TestWatcher(){
+    override fun starting(description: Description) {
+        Dispatchers.setMain(dispatcher)
+    }
+
+    override fun finished(description: Description) {
+        Dispatchers.resetMain()
+    }
+}
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class PocketViewModelUnitTests {
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
+    private lateinit var repo: PocketListItemRepository
+    private lateinit var viewModel: PocketViewModel
+
+    @Before
+    fun setUp(){
+        repo = FakePocketListItemRepository()
+        viewModel = PocketViewModel(repo)
+    }
+
+    @Test
+    fun `SetTitle updates item state`() = runTest {
+        viewModel.state.test {
+            val initialState = awaitItem()
+            assertEquals("",  initialState.title)
+
+            viewModel.onEvent(
+                ItemEvent.SetTitle("apple")
+            )
+
+            val updatedState = awaitItem()
+            assertEquals("apple", updatedState.title)
+
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+
+    @Test
+    fun `SaveItem increases list size correctly with one item`() = runTest {
+
+        viewModel.state.test {
+            var state = awaitItem()
+            assertEquals(emptyList<ListItem>(), state.items)
+
+            // Set title, because empty title will save the item
+            viewModel.onEvent(ItemEvent.SetTitle("apple"))
+            runCurrent()
+            // Save
+            viewModel.onEvent(ItemEvent.SaveItem)
+            advanceUntilIdle()
+
+            // Wait for state to update completely
+            while(state.items.isEmpty()){
+                state = awaitItem()
+            }
+
+            // State title and completion resets after saving item
+            assertEquals("", state.title)
+            assertEquals(false, state.completion)
+            assertEquals(1, state.items.size)
+
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+}
