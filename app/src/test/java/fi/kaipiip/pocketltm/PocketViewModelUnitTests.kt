@@ -22,7 +22,6 @@
 package fi.kaipiip.pocketltm
 
 import app.cash.turbine.test
-import fi.kaipiip.pocketltm.data.repository.PocketListItemRepository
 import fi.kaipiip.pocketltm.fakes.FakePocketListItemRepository
 import fi.kaipiip.pocketltm.ui.view.PocketViewModel
 import fi.kaipiip.pocketltm.model.item.*
@@ -56,6 +55,9 @@ class MainDispatcherRule(
     }
 }
 
+/**
+ * Unit tests for app home screen ViewModel
+ * */
 @OptIn(ExperimentalCoroutinesApi::class)
 class PocketViewModelUnitTests {
     @get:Rule
@@ -94,6 +96,23 @@ class PocketViewModelUnitTests {
 
             val updatedState = awaitItem()
             assertEquals("apple", updatedState.title)
+
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `SetCompletion updates item state`() = runTest {
+        viewModel.state.test {
+            val initialState = awaitItem()
+            assertEquals(false,  initialState.completion)
+
+            viewModel.onEvent(
+                ItemEvent.SetCompletion(true)
+            )
+
+            val updatedState = awaitItem()
+            assertTrue(updatedState.completion)
 
             cancelAndIgnoreRemainingEvents()
         }

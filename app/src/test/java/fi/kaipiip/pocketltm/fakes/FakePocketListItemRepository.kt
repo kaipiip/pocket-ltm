@@ -25,11 +25,8 @@ import fi.kaipiip.pocketltm.data.repository.PocketListItemRepository
 import fi.kaipiip.pocketltm.model.item.ListItem
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.update
-import org.mockito.kotlin.find
 
 /**
  * a Fake repository for ViewModel unit tests
