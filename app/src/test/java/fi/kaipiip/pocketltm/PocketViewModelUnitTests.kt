@@ -60,13 +60,26 @@ class MainDispatcherRule(
 class PocketViewModelUnitTests {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
-    private lateinit var repo: PocketListItemRepository
+    private lateinit var repo: FakePocketListItemRepository
     private lateinit var viewModel: PocketViewModel
+
+    private lateinit var item0: ListItem
+    private lateinit var item1: ListItem
 
     @Before
     fun setUp(){
         repo = FakePocketListItemRepository()
         viewModel = PocketViewModel(repo)
+
+        item0 = ListItem(
+            title = "apple",
+            completion = true,
+            id = 0
+        )
+        item1 = ListItem(
+            title = "cucumber",
+            id = 1
+        )
     }
 
     @Test
@@ -155,6 +168,50 @@ class PocketViewModelUnitTests {
             // State title and completion resets after saving item
             assertEquals("", state.title)
             assertEquals(false, state.completion)
+            assertTrue(state.items.isEmpty())
+
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `Remove item correctly`() = runTest {
+        viewModel.state.test {
+            repo.upsertListItem(item0)
+            repo.upsertListItem(item1)
+
+            var initialState = awaitItem()
+            while (initialState.items.size != 2){
+                initialState = awaitItem()
+            }
+            assertEquals(2, initialState.items.size)
+
+            viewModel.onEvent(ItemEvent.DeleteItem(item0))
+            val state = awaitItem()
+            runCurrent()
+
+            assertEquals(1, state.items.size)
+
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `Delete All items on list correctly`() = runTest {
+        viewModel.state.test {
+            repo.upsertListItem(item0)
+            repo.upsertListItem(item1)
+
+            var initialState = awaitItem()
+            while (initialState.items.size != 2){
+                initialState = awaitItem()
+            }
+            assertEquals(2, initialState.items.size)
+
+            viewModel.onEvent(ItemEvent.DeleteAllItems)
+            val state = awaitItem()
+            runCurrent()
+
             assertTrue(state.items.isEmpty())
 
             cancelAndIgnoreRemainingEvents()
