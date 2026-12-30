@@ -36,6 +36,7 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -109,6 +110,52 @@ class PocketViewModelUnitTests {
             assertEquals("", state.title)
             assertEquals(false, state.completion)
             assertEquals(1, state.items.size)
+
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `SaveItem with incorrect empty input for title`() = runTest {
+        viewModel.state.test {
+            var state = awaitItem()
+            assertEquals(emptyList<ListItem>(), state.items)
+
+            // Set title, because empty title will save the item
+            viewModel.onEvent(ItemEvent.SetTitle(""))
+            runCurrent()
+            // Save
+            viewModel.onEvent(ItemEvent.SaveItem)
+            advanceUntilIdle()
+
+
+            // State title and completion resets after saving item
+            assertEquals("", state.title)
+            assertEquals(false, state.completion)
+            assertTrue(state.items.isEmpty())
+
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `SaveItem with incorrect whitespace input for title`() = runTest {
+        viewModel.state.test {
+            var state = awaitItem()
+            assertEquals(emptyList<ListItem>(), state.items)
+
+            // Set title, because empty title will save the item
+            viewModel.onEvent(ItemEvent.SetTitle("      "))
+            runCurrent()
+            // Save
+            viewModel.onEvent(ItemEvent.SaveItem)
+            advanceUntilIdle()
+
+
+            // State title and completion resets after saving item
+            assertEquals("", state.title)
+            assertEquals(false, state.completion)
+            assertTrue(state.items.isEmpty())
 
             cancelAndIgnoreRemainingEvents()
         }
