@@ -5,4 +5,4 @@ ignore:
   - "app/src/main/java/fi/kaipiip/pocketltm/ui/view/components/"
   - "app/src/main/java/fi/kaipiip/pocketltm/ui/view/ShoppingListScreen.kt"
   - "app/src/main/java/fi/kaipiip/pocketltm/model/ingredient/"
-  - "app/src/main/java/fi/kaipiip/pocketltm/data/"
+  - "app/src/main/java/fi/kaipiip/pocketltm/data/database/"

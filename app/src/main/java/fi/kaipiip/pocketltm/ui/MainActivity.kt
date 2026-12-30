@@ -32,6 +32,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.room3.Room
 import fi.kaipiip.pocketltm.data.database.PocketDatabase
+import fi.kaipiip.pocketltm.data.repository.PocketListItemRepositoryImpl
 import fi.kaipiip.pocketltm.ui.theme.PocketLTMTheme
 import fi.kaipiip.pocketltm.ui.view.PocketViewModel
 
@@ -48,7 +49,7 @@ class MainActivity : ComponentActivity() {
             object : ViewModelProvider.Factory {
                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
                     @Suppress("UNCHECKED_CAST")
-                    return PocketViewModel(db.dao) as T
+                    return PocketViewModel(PocketListItemRepositoryImpl(db.dao)) as T
                 }
             }
         }
