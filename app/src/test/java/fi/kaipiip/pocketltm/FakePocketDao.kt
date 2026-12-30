@@ -38,12 +38,4 @@ class FakePocketDao : PocketDao {
     override suspend fun deleteAllListItems() {
         items.removeAll { true }
     }
-
-    fun sortItems(sortType: SortType){
-        when(sortType){
-            SortType.COMPLETION -> items.sortBy { it.completion }
-            SortType.TITLE -> items.sortBy { it.title }
-            SortType.ID -> items.sortBy { it.id }
-        }
-    }
 }
