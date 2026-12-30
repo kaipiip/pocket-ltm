@@ -21,11 +21,9 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm
 
-import fi.kaipiip.pocketltm.data.database.PocketDao
 import fi.kaipiip.pocketltm.data.repository.PocketListItemRepository
 import fi.kaipiip.pocketltm.data.repository.PocketListItemRepositoryImpl
 import fi.kaipiip.pocketltm.model.item.ListItem
-import io.mockk.mockk
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
@@ -42,14 +40,14 @@ import org.junit.runners.JUnit4
 @RunWith(JUnit4::class)
 class PocketListItemRepositoryUnitTests
 {
-    private val mockPocketDao = FakePocketDao()
+    private val fakePocketDao = FakePocketDao()
     private lateinit var repository: PocketListItemRepository
     private lateinit var item0: ListItem
     private lateinit var item3: ListItem
 
     @Before
     fun setUp(){
-        repository = PocketListItemRepositoryImpl(mockPocketDao)
+        repository = PocketListItemRepositoryImpl(fakePocketDao)
         item0 = ListItem("chocolate")
         item3 = ListItem(
             title ="banana",
@@ -90,6 +88,21 @@ class PocketListItemRepositoryUnitTests
         assertEquals(item.title, actualItem.title)
         assertEquals(item.completion, actualItem.completion)
         assertEquals(item.id, actualItem.id)
+    }
+
+    @Test
+    fun `Upserted item with only title has correct values`() = runTest {
+        val item = item0
+        repository.upsertListItem(item)
+
+        // getListItems() sorts list contents by id value, and default id is 0.
+        // Because of this item0 has id = 0, so it will be the first item in the list.
+        val actualItem = repository.getListItems().first().get(0)
+        // In app Room autogenerates id for each item.
+
+        assertEquals(item.title, actualItem.title)
+        assertEquals(false, actualItem.completion)
+        assertEquals(0, actualItem.id)
     }
 
     @Test
