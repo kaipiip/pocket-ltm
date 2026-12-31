@@ -48,13 +48,14 @@ import fi.kaipiip.pocketltm.model.item.ItemEvent
  * */
 @Composable
 fun EmptyListButton(
-  onEvent: (ItemEvent) -> Unit
+  onEvent: (ItemEvent) -> Unit,
+  modifier: Modifier = Modifier
 ){
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(40.dp)
-            .clip(MaterialTheme.shapes.small)
+            .clip(MaterialTheme.shapes.extraSmall)
             .background(MaterialTheme.colorScheme.secondary)
             .clickable(
                 enabled = true,

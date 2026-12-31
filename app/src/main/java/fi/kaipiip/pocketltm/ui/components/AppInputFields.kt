@@ -62,10 +62,9 @@ fun AddTextField(
         modifier = Modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.extraSmall)
-            .background(
-                MaterialTheme.colorScheme.secondary),
+            .background(MaterialTheme.colorScheme.secondary)
+            .padding(0.dp, 0.dp, 0.dp, 2.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(20.dp)
     ) {
         val label = state.titleError ?: initialLabel
         OutlinedTextField(
@@ -79,6 +78,7 @@ fun AddTextField(
             },
             singleLine = true,
             modifier = Modifier
+                .weight(3f)
                 .padding(5.dp, 0.dp, 0.dp, 5.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.primaryContainer,
@@ -97,6 +97,7 @@ fun AddTextField(
         )
         IconButton(
             modifier = Modifier
+                .weight(1f)
                 .size(30.dp),
             colors = IconButtonColors(
                 MaterialTheme.colorScheme.secondary,

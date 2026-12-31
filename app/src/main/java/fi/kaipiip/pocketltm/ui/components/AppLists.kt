@@ -61,21 +61,23 @@ import fi.kaipiip.pocketltm.model.item.*
 @Composable
 fun ShoppingList(
     state: ItemState,
-    onEvent: (ItemEvent) -> Unit
+    onEvent: (ItemEvent) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val listSize = 15 // Amount of rows visible on screen
-    val listHeight = listSize * 30 // LazyColumn size
-    val foldedHeight = 11 * 27 //TODO(Opening keyboard shrinks column so, that top of list stays visible)
+    val rowHeight = 28
+    val rowSpacing = 2
+    val listHeight = listSize * (rowHeight + rowSpacing) // LazyColumn size
 
     LazyColumn(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.small)
             .height(listHeight.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp)
+        verticalArrangement = Arrangement.spacedBy(rowSpacing.dp)
     ){
         items(state.items){ item ->
-            CreateItemRow(item, onEvent)
+            CreateItemRow(item, onEvent, rowHeight)
         }
         // Fill empty space with empty rows for visual context
         if(state.items.size < listSize){
@@ -83,7 +85,7 @@ fun ShoppingList(
                 Row(
                     modifier = Modifier
                         .background(MaterialTheme.colorScheme.primaryContainer)
-                        .height(28.dp)
+                        .height(rowHeight.dp)
                         .fillMaxWidth()
                 ){}
             }
@@ -101,6 +103,7 @@ fun ShoppingList(
 private fun CreateItemRow(
     item: ListItem,
     onEvent: (ItemEvent) -> Unit,
+    rowHeight: Int
 ){
     // Variable and values for row content changes
     var selected by remember { mutableStateOf(false) }
@@ -134,7 +137,7 @@ private fun CreateItemRow(
     Row(
         modifier = Modifier
             .background(bgColor)
-            .height(28.dp)
+            .height(rowHeight.dp)
             .fillMaxWidth()
             .selectable(selected = false, enabled = true, onClick = {
                 selected = !selected

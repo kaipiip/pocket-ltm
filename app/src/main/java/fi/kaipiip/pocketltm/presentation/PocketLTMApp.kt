@@ -21,7 +21,22 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.presentation
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import fi.kaipiip.pocketltm.model.item.ItemEvent
 import fi.kaipiip.pocketltm.model.item.ItemState
 import fi.kaipiip.pocketltm.ui.ShoppingListScreen
@@ -40,5 +55,25 @@ fun PocketLTMAppContent(
     pocketLTMUIState: ItemState,
     onEvent: (ItemEvent) -> Unit
 ){
-    ShoppingListScreen(state = pocketLTMUIState, onEvent = onEvent)
+    CompositionLocalProvider(
+        // Evens font scaling across devices
+        LocalDensity provides Density(
+            LocalDensity.current.density,
+            1f
+        )
+    ){
+        Surface(
+            modifier = Modifier.fillMaxSize()
+        ) {
+            Scaffold() { innerPadding ->
+                ShoppingListScreen(
+                    state = pocketLTMUIState,
+                    onEvent = onEvent,
+                    modifier = Modifier
+                        .consumeWindowInsets(innerPadding)
+                        .padding(innerPadding)
+                )
+            }
+        }
+    }
 }
