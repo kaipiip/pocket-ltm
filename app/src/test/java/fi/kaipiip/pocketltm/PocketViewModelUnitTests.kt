@@ -23,6 +23,7 @@ package fi.kaipiip.pocketltm
 
 import app.cash.turbine.test
 import fi.kaipiip.pocketltm.fakes.FakePocketListItemRepository
+import fi.kaipiip.pocketltm.model.SortType
 import fi.kaipiip.pocketltm.ui.view.PocketViewModel
 import fi.kaipiip.pocketltm.model.item.*
 import kotlinx.coroutines.Dispatchers
@@ -42,6 +43,9 @@ import org.junit.Test
 import org.junit.rules.TestWatcher
 import org.junit.runner.Description
 
+/**
+ * Test dispatcher for local JVM unit tests
+ * */
 @OptIn(ExperimentalCoroutinesApi::class)
 class MainDispatcherRule(
     val dispatcher: TestDispatcher = StandardTestDispatcher()
@@ -150,7 +154,7 @@ class PocketViewModelUnitTests {
     @Test
     fun `SaveItem with incorrect empty input for title`() = runTest {
         viewModel.state.test {
-            var state = awaitItem()
+            val state = awaitItem()
             assertEquals(emptyList<ListItem>(), state.items)
 
             // Set title, because empty title will save the item
@@ -173,7 +177,7 @@ class PocketViewModelUnitTests {
     @Test
     fun `SaveItem with incorrect whitespace input for title`() = runTest {
         viewModel.state.test {
-            var state = awaitItem()
+            val state = awaitItem()
             assertEquals(emptyList<ListItem>(), state.items)
 
             // Set title, because empty title will save the item
@@ -207,7 +211,7 @@ class PocketViewModelUnitTests {
 
             viewModel.onEvent(ItemEvent.DeleteItem(item0))
             val state = awaitItem()
-            runCurrent()
+            advanceUntilIdle()
 
             assertEquals(1, state.items.size)
 
@@ -229,11 +233,60 @@ class PocketViewModelUnitTests {
 
             viewModel.onEvent(ItemEvent.DeleteAllItems)
             val state = awaitItem()
-            runCurrent()
+            advanceUntilIdle()
 
             assertTrue(state.items.isEmpty())
 
             cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `Update ListItem completion change correctly`() = runTest {
+        viewModel.state.test {
+            repo.upsertListItem(item0)
+            repo.upsertListItem(item1)
+
+            var initialState = awaitItem()
+            while (initialState.items.size != 2){
+                initialState = awaitItem()
+            }
+            assertEquals(2, initialState.items.size)
+            viewModel.onEvent(ItemEvent.UpdateCompletion(item1, true))
+            advanceUntilIdle()
+
+            assertTrue(item1.completion)
+
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `Update state sortType correctly`() = runTest {
+        viewModel.state.test {
+            var state = awaitItem()
+            assertEquals(SortType.ID, state.sortType)
+
+            // Change to title
+            viewModel.onEvent(ItemEvent.SortItems(SortType.TITLE))
+            advanceUntilIdle()
+
+            state = awaitItem()
+            assertEquals(SortType.TITLE, state.sortType)
+
+            // Change to completion
+            viewModel.onEvent(ItemEvent.SortItems(SortType.COMPLETION))
+            advanceUntilIdle()
+
+            state = awaitItem()
+            assertEquals(SortType.COMPLETION, state.sortType)
+
+            // Change back to id
+            viewModel.onEvent(ItemEvent.SortItems(SortType.ID))
+            advanceUntilIdle()
+
+            state = awaitItem()
+            assertEquals(SortType.ID, state.sortType)
         }
     }
 }
