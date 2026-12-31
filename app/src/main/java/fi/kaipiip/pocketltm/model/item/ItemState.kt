@@ -26,6 +26,7 @@ import fi.kaipiip.pocketltm.model.SortType
 data class ItemState (
     val items: List<ListItem> = emptyList(),
     val title: String = "",
+    val titleError: String? = null,
     val completion: Boolean = false,
     val sortType: SortType = SortType.ID
 )

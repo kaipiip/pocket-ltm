@@ -20,11 +20,14 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 package fi.kaipiip.pocketltm.model.validation
-
-class ValidateListItemTitle {
+/**
+ * Validation for title related text fields.
+ * Accepts non-blank input
+ * */
+class ValidateTitle {
 
     fun execute(title: String): TitleValidationResult{
-        if(title.isBlank()){
+        if(title.trim().isBlank()){
             return TitleValidationResult(
                 successful = false,
                 errorMessage = "Please fill this field"

@@ -32,10 +32,7 @@ fun PocketLTMApp (
     state: ItemState,
     onEvent: (ItemEvent) -> Unit
 ){
-    PocketLTMAppContent(
-        pocketLTMUIState = state,
-        onEvent = onEvent
-    )
+    PocketLTMAppContent(pocketLTMUIState = state, onEvent = onEvent)
 }
 
 @Composable

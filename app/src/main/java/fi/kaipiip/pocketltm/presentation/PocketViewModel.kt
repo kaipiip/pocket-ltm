@@ -28,7 +28,7 @@ import fi.kaipiip.pocketltm.model.*
 import fi.kaipiip.pocketltm.model.item.ItemEvent
 import fi.kaipiip.pocketltm.model.item.ItemState
 import fi.kaipiip.pocketltm.model.item.ListItem
-import fi.kaipiip.pocketltm.model.validation.ValidateListItemTitle
+import fi.kaipiip.pocketltm.model.validation.ValidateTitle
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -41,7 +41,7 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalCoroutinesApi::class)
 class PocketViewModel(
     private val repository: PocketListItemRepository,
-    private val validateTitle: ValidateListItemTitle = ValidateListItemTitle()
+    private val validateTitle: ValidateTitle = ValidateTitle()
 ): ViewModel()
 {
     // Initializing state
@@ -74,12 +74,18 @@ class PocketViewModel(
     fun onEvent(event: ItemEvent){
         when(event) {
             ItemEvent.SaveItem -> {
+                validateTitle()
+                if(state.value.titleError != null){
+                    // Reset text field and don't execute SaveItem -event further
+                    _state.update { it.copy(
+                        title = ""
+                    ) }
+                    return
+                }
+
                 val title = state.value.title.trim()
                 val completion = state.value.completion
 
-                if(title.isBlank()){
-                    return
-                }
                 val item = ListItem(
                     title = title,
                     completion = completion
@@ -87,6 +93,7 @@ class PocketViewModel(
                 viewModelScope.launch {
                     repository.upsertListItem(item)
                 }
+                validateTitle() // reset error message
                 _state.update { it.copy(
                     title = "",
                     completion = false
@@ -123,6 +130,13 @@ class PocketViewModel(
                     repository.deleteAllListItems()
                 }
             }
+        }
+    }
+
+    private fun validateTitle(){
+        val titleResult = validateTitle.execute(state.value.title)
+        _state.update {
+            it.copy(titleError = titleResult.errorMessage)
         }
     }
 }

@@ -48,17 +48,15 @@ import fi.kaipiip.pocketltm.model.item.ItemState
 /**
  * Creates OutlinedTextField with parameter String as label.
  * Text input creates new ListItem and adds it to PocketDatabase
- * @param label String used as text field's label
+ * @param initialLabel String used as text field's label
  * */
 @Composable
 fun AddTextField(
     state: ItemState,
     onEvent: (ItemEvent) -> Unit,
-    label: String
+    initialLabel: String = "",
 ){
-    // TODO(Error colorings, validation)
-    // TODO(Error message to label)
-    // TODO(request focus)
+
     // TODO(Pressing enter adds item to shopping list)
     Row(
         modifier = Modifier
@@ -69,7 +67,9 @@ fun AddTextField(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(20.dp)
     ) {
+        val label = state.titleError ?: initialLabel
         OutlinedTextField(
+            isError = state.titleError != null,
             value = state.title,
             onValueChange = {
                 onEvent(ItemEvent.SetTitle(it))
@@ -88,7 +88,11 @@ fun AddTextField(
                 unfocusedBorderColor = MaterialTheme.colorScheme.onTertiaryContainer,
                 focusedBorderColor = MaterialTheme.colorScheme.onTertiaryContainer,
                 focusedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                unfocusedLabelColor = MaterialTheme.colorScheme.onTertiaryContainer
+                unfocusedLabelColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                errorContainerColor = MaterialTheme.colorScheme.errorContainer,
+                errorLabelColor = MaterialTheme.colorScheme.errorContainer,
+                errorTextColor = MaterialTheme.colorScheme.onErrorContainer,
+                errorBorderColor = MaterialTheme.colorScheme.onErrorContainer
             ),
         )
         IconButton(
