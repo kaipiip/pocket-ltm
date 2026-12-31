@@ -19,29 +19,9 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm.ui
+package fi.kaipiip.pocketltm.model.validation
 
-import androidx.compose.runtime.Composable
-import fi.kaipiip.pocketltm.model.item.ItemEvent
-import fi.kaipiip.pocketltm.model.item.ItemState
-import fi.kaipiip.pocketltm.ui.view.ShoppingListScreen
-
-
-@Composable
-fun PocketLTMApp (
-    state: ItemState,
-    onEvent: (ItemEvent) -> Unit
-){
-    PocketLTMAppContent(
-        pocketLTMUIState = state,
-        onEvent = onEvent
-    )
-}
-
-@Composable
-fun PocketLTMAppContent(
-    pocketLTMUIState: ItemState,
-    onEvent: (ItemEvent) -> Unit
-){
-    ShoppingListScreen(state = pocketLTMUIState, onEvent = onEvent)
-}
+data class TitleValidationResult(
+    val successful: Boolean,
+    val errorMessage: String? = null
+)

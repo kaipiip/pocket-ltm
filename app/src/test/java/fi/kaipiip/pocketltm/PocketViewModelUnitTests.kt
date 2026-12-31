@@ -24,7 +24,7 @@ package fi.kaipiip.pocketltm
 import app.cash.turbine.test
 import fi.kaipiip.pocketltm.fakes.FakePocketListItemRepository
 import fi.kaipiip.pocketltm.model.SortType
-import fi.kaipiip.pocketltm.ui.view.PocketViewModel
+import fi.kaipiip.pocketltm.presentation.PocketViewModel
 import fi.kaipiip.pocketltm.model.item.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi

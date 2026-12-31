@@ -19,7 +19,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm.ui.view
+package fi.kaipiip.pocketltm.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -28,11 +28,8 @@ import fi.kaipiip.pocketltm.model.*
 import fi.kaipiip.pocketltm.model.item.ItemEvent
 import fi.kaipiip.pocketltm.model.item.ItemState
 import fi.kaipiip.pocketltm.model.item.ListItem
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
+import fi.kaipiip.pocketltm.model.validation.ValidateListItemTitle
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
@@ -43,7 +40,8 @@ import kotlinx.coroutines.launch
  * */
 @OptIn(ExperimentalCoroutinesApi::class)
 class PocketViewModel(
-    private val repository: PocketListItemRepository
+    private val repository: PocketListItemRepository,
+    private val validateTitle: ValidateListItemTitle = ValidateListItemTitle()
 ): ViewModel()
 {
     // Initializing state

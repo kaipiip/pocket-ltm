@@ -19,7 +19,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm.ui
+package fi.kaipiip.pocketltm.presentation
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -34,7 +34,6 @@ import androidx.room3.Room
 import fi.kaipiip.pocketltm.data.database.PocketDatabase
 import fi.kaipiip.pocketltm.data.repository.PocketListItemRepositoryImpl
 import fi.kaipiip.pocketltm.ui.theme.PocketLTMTheme
-import fi.kaipiip.pocketltm.ui.view.PocketViewModel
 
 class MainActivity : ComponentActivity() {
     private val db by lazy {

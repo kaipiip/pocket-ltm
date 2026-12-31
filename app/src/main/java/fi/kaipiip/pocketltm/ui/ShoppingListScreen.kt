@@ -19,7 +19,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm.ui.view
+package fi.kaipiip.pocketltm.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -36,10 +36,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import fi.kaipiip.pocketltm.model.item.ItemEvent
 import fi.kaipiip.pocketltm.model.item.ItemState
-import fi.kaipiip.pocketltm.ui.view.components.AddTextField
-import fi.kaipiip.pocketltm.ui.view.components.CreateViewLegend
-import fi.kaipiip.pocketltm.ui.view.components.ShoppingList
-import fi.kaipiip.pocketltm.ui.view.components.EmptyListButton
+import fi.kaipiip.pocketltm.ui.components.AddTextField
+import fi.kaipiip.pocketltm.ui.components.CreateViewLegend
+import fi.kaipiip.pocketltm.ui.components.EmptyListButton
+import fi.kaipiip.pocketltm.ui.components.ShoppingList
 
 /**
  * Composes Screen for Today's shopping list
