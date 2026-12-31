@@ -1,7 +1,7 @@
 # Pocket LTM
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Android CI](https://github.com/kaipiip/pocket-ltm/actions/workflows/android.yml/badge.svg)](https://github.com/kaipiip/pocket-ltm/actions/workflows/android.yml)
-[![codecov](https://codecov.io/gh/kaipiip/pocket-ltm/graph/badge.svg?token=LHSX1STJP0)](https://codecov.io/gh/kaipiip/pocket-ltm)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)  
+[![Android CI](https://github.com/kaipiip/pocket-ltm/actions/workflows/android.yml/badge.svg)](https://github.com/kaipiip/pocket-ltm/actions/workflows/android.yml)  
+[![codecov](https://codecov.io/gh/kaipiip/pocket-ltm/graph/badge.svg?token=LHSX1STJP0)](https://codecov.io/gh/kaipiip/pocket-ltm) (Does not yet include tests with composables or instrumentation tests)
 #### Pocket long-time-memory Android app
 The application is a simple tool I designed for personal use to help creating a shopping list 
 for groceries or other things to acquire. The app works as a personal 
@@ -17,7 +17,7 @@ Application development started as a desktop app with Java and JavaFX for the Pr
 from my personal needs, and I'll continue developing the app mobile compatible with Android Studio 
 and Kotlin during my free time.
 
-## App Features as User stories and current development process &#x2610;/&#x2611;
+## App Features and current development progression &#x2610;/&#x2611;
 ### Main view:
 #### As a user:
 1. &#x2611; I can view today's shopping list 
@@ -32,7 +32,7 @@ and Kotlin during my free time.
 10. &#x2610; I can navigate to view saved recipes
 11. &#x2610; I can save current shopping list as a personal list
 12. &#x2610; I can navigate to view my saved lists
-13. &#x2610; I am notified of invalid input and cannot add empty lines to shopping list 
+13. &#x2611; I am notified of invalid input and cannot add empty lines to shopping list 
 14. &#x2611; Whitespace from my input is trimmed
 
 ### New recipe view
