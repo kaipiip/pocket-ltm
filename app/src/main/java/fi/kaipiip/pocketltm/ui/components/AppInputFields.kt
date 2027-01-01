@@ -22,11 +22,11 @@
 package fi.kaipiip.pocketltm.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonColors
@@ -52,6 +52,7 @@ import fi.kaipiip.pocketltm.model.item.ItemState
  * */
 @Composable
 fun AddTextField(
+    modifier: Modifier = Modifier,
     state: ItemState,
     onEvent: (ItemEvent) -> Unit,
     initialLabel: String = "",
@@ -59,11 +60,11 @@ fun AddTextField(
 
     // TODO(Pressing enter adds item to shopping list)
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
+            .wrapContentHeight(align = Alignment.CenterVertically)
             .clip(MaterialTheme.shapes.extraSmall)
-            .background(MaterialTheme.colorScheme.secondary)
-            .padding(0.dp, 0.dp, 0.dp, 2.dp),
+            .background(MaterialTheme.colorScheme.secondary),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val label = state.titleError ?: initialLabel
@@ -79,7 +80,7 @@ fun AddTextField(
             singleLine = true,
             modifier = Modifier
                 .weight(3f)
-                .padding(5.dp, 0.dp, 0.dp, 5.dp),
+                .padding(6.dp, 0.dp, 0.dp, 6.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                 focusedTextColor = MaterialTheme.colorScheme.onPrimaryContainer,

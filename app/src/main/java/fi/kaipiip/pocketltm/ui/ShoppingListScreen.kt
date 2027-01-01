@@ -21,15 +21,16 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.ui
 
-import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -52,35 +53,30 @@ import fi.kaipiip.pocketltm.ui.components.ShoppingList
 fun ShoppingListScreen(
     state: ItemState,
     onEvent: (ItemEvent) -> Unit,
-    modifier: Modifier = Modifier
+    innerPadding: PaddingValues
 ) {
+    val modifier = Modifier
+        .fillMaxWidth()
+        .padding(25.dp, 0.dp)
+
     Column(
-        modifier = modifier
-            .fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Top
+        modifier = Modifier
+            .consumeWindowInsets(innerPadding)
+            .fillMaxSize()
+            .padding(innerPadding),
+        verticalArrangement = Arrangement.spacedBy(5.dp)
     ) {
-        CreateViewLegend("TODAY'S SHOPPING LIST")
+        CreateViewLegend("TODAY'S SHOPPING LIST", modifier = modifier.weight(1f))
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(25.dp, 5.dp)
-                .imePadding(),
-            verticalArrangement = Arrangement.Top
-        ) {
-            ShoppingList(state, onEvent)
-        }
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(25.dp, 0.dp)
-                .imePadding(),
-            horizontalAlignment = Alignment.CenterHorizontally,
+                .weight(10f)
+                .fillMaxSize()
+                .imePadding()
+                .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(5.dp)
         ) {
-            EmptyListButton(onEvent)
-            AddTextField(state, onEvent, "Add new item")
+            ShoppingList(state, onEvent, modifier)
+            AddTextField(modifier, state, onEvent, "Add new item")
         }
     }
-
 }

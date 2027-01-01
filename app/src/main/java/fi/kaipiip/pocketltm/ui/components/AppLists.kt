@@ -23,6 +23,7 @@ package fi.kaipiip.pocketltm.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -62,35 +63,47 @@ import fi.kaipiip.pocketltm.model.item.*
 fun ShoppingList(
     state: ItemState,
     onEvent: (ItemEvent) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val listSize = 15 // Amount of rows visible on screen
     val rowHeight = 28
     val rowSpacing = 2
-    val listHeight = listSize * (rowHeight + rowSpacing) // LazyColumn size
+    val buttonsWithSpacing = 40 + rowSpacing
+    // Visible list height + empty button:
+    val listAndButtonsHeight = listSize * (rowHeight + rowSpacing) + buttonsWithSpacing
+    val listHeight = listSize * (rowHeight + rowSpacing)
 
-    LazyColumn(
+    Column(
         modifier = modifier
-            .fillMaxWidth()
-            .clip(MaterialTheme.shapes.small)
-            .height(listHeight.dp),
+            .height(listAndButtonsHeight.dp)
+            .clip(MaterialTheme.shapes.small),
         verticalArrangement = Arrangement.spacedBy(rowSpacing.dp)
-    ){
-        items(state.items){ item ->
-            CreateItemRow(item, onEvent, rowHeight)
-        }
-        // Fill empty space with empty rows for visual context
-        if(state.items.size < listSize){
-            items(listSize - state.items.size){
-                Row(
-                    modifier = Modifier
-                        .background(MaterialTheme.colorScheme.primaryContainer)
-                        .height(rowHeight.dp)
-                        .fillMaxWidth()
-                ){}
+    ) {
+        LazyColumn(
+            modifier = Modifier
+                .height(listHeight.dp)
+                .weight(11f, false)
+                .fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(rowSpacing.dp)
+        ){
+            items(state.items){ item ->
+                CreateItemRow(item, onEvent, rowHeight)
+            }
+            // Fill empty space with empty rows for visual context
+            if(state.items.size < listSize){
+                items(listSize - state.items.size){
+                    Row(
+                        modifier = Modifier
+                            .background(MaterialTheme.colorScheme.primaryContainer)
+                            .height(rowHeight.dp)
+                            .fillMaxWidth()
+                    ){}
+                }
             }
         }
+        EmptyListButton(onEvent, modifier = Modifier.weight(1f))
     }
+
 }
 
 /**

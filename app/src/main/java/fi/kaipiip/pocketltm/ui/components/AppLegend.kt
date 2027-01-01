@@ -44,19 +44,16 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun CreateViewLegend(text: String, modifier: Modifier = Modifier){
 
-    val modifier = modifier.fillMaxWidth()
-
     /*Top color bar*/
     Box(
-        modifier = modifier
+        modifier = Modifier
+            .fillMaxWidth()
             .height(25.dp)
-            .padding(0.dp, 5.dp, 0.dp, 0.dp)
             .background(MaterialTheme.colorScheme.secondary)
     )
     /*View Legend*/
     Box(
-        modifier = modifier
-            .padding(25.dp),
+        modifier = modifier,
         contentAlignment = Alignment.Center
     ){
         Text(text = text,

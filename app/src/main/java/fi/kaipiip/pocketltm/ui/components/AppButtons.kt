@@ -53,9 +53,7 @@ fun EmptyListButton(
 ){
     Box(
         modifier = modifier
-            .fillMaxWidth()
             .height(40.dp)
-            .clip(MaterialTheme.shapes.extraSmall)
             .background(MaterialTheme.colorScheme.secondary)
             .clickable(
                 enabled = true,
