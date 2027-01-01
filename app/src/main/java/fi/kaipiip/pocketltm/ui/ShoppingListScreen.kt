@@ -19,27 +19,23 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm.ui.view
+package fi.kaipiip.pocketltm.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeContentPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import fi.kaipiip.pocketltm.model.item.ItemEvent
 import fi.kaipiip.pocketltm.model.item.ItemState
-import fi.kaipiip.pocketltm.ui.view.components.AddTextField
-import fi.kaipiip.pocketltm.ui.view.components.CreateViewLegend
-import fi.kaipiip.pocketltm.ui.view.components.ShoppingList
-import fi.kaipiip.pocketltm.ui.view.components.EmptyListButton
+import fi.kaipiip.pocketltm.ui.components.CreateViewLegend
+import fi.kaipiip.pocketltm.ui.components.ShoppingList
 
 /**
  * Composes Screen for Today's shopping list
@@ -49,30 +45,29 @@ import fi.kaipiip.pocketltm.ui.view.components.EmptyListButton
 @Composable
 fun ShoppingListScreen(
     state: ItemState,
-    onEvent: (ItemEvent) -> Unit
+    onEvent: (ItemEvent) -> Unit,
+    innerPadding: PaddingValues
 ) {
-    Scaffold() { innerPadding ->
+    val modifier = Modifier
+        .fillMaxWidth()
+        .padding(25.dp, 0.dp)
+
+    Column(
+        modifier = Modifier
+            .consumeWindowInsets(innerPadding)
+            .fillMaxSize()
+            .padding(innerPadding),
+        verticalArrangement = Arrangement.spacedBy(5.dp)
+    ) {
+        CreateViewLegend("TODAY'S SHOPPING LIST", modifier = modifier.weight(1f))
         Column(
             modifier = Modifier
-                .padding(innerPadding)
+                .weight(10f)
                 .fillMaxSize()
-                .safeContentPadding(),
-            verticalArrangement = Arrangement.Top
+                .imePadding(),
+            verticalArrangement = Arrangement.spacedBy(5.dp)
         ) {
-            CreateViewLegend("TODAY'S SHOPPING LIST")
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(25.dp, 0.dp)
-                    .imePadding()
-                    .verticalScroll(rememberScrollState()),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(5.dp)
-            ) {
-                ShoppingList(state, onEvent)
-                EmptyListButton(onEvent)
-                AddTextField(state, onEvent, "Add new item")
-            }
+            ShoppingList(state, onEvent, modifier)
         }
     }
 }

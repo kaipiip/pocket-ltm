@@ -19,7 +19,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm.ui.view.components
+package fi.kaipiip.pocketltm.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import fi.kaipiip.pocketltm.R
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -48,13 +49,18 @@ import fi.kaipiip.pocketltm.model.item.ItemEvent
  * */
 @Composable
 fun EmptyListButton(
-  onEvent: (ItemEvent) -> Unit
+  onEvent: (ItemEvent) -> Unit,
+  modifier: Modifier = Modifier
 ){
     Box(
-        modifier = Modifier
-            .fillMaxWidth()
+        modifier = modifier
             .height(40.dp)
-            .clip(MaterialTheme.shapes.small)
+            .clip(RoundedCornerShape(
+                bottomStart = 8.dp,
+                topStart = 4.dp,
+                topEnd = 4.dp,
+                bottomEnd = 8.dp
+            ))
             .background(MaterialTheme.colorScheme.secondary)
             .clickable(
                 enabled = true,

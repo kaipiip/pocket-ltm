@@ -19,14 +19,14 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm.ui.view.components
+package fi.kaipiip.pocketltm.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonColors
@@ -48,28 +48,28 @@ import fi.kaipiip.pocketltm.model.item.ItemState
 /**
  * Creates OutlinedTextField with parameter String as label.
  * Text input creates new ListItem and adds it to PocketDatabase
- * @param label String used as text field's label
+ * @param initialLabel String used as text field's label
  * */
 @Composable
 fun AddTextField(
+    modifier: Modifier = Modifier,
     state: ItemState,
     onEvent: (ItemEvent) -> Unit,
-    label: String
+    initialLabel: String = "",
 ){
-    // TODO(Error colorings, validation)
-    // TODO(Error message to label)
-    // TODO(request focus)
+
     // TODO(Pressing enter adds item to shopping list)
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
+            .wrapContentHeight(align = Alignment.CenterVertically)
             .clip(MaterialTheme.shapes.extraSmall)
-            .background(
-                MaterialTheme.colorScheme.secondary),
+            .background(MaterialTheme.colorScheme.secondary),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(20.dp)
     ) {
+        val label = state.titleError ?: initialLabel
         OutlinedTextField(
+            isError = state.titleError != null,
             value = state.title,
             onValueChange = {
                 onEvent(ItemEvent.SetTitle(it))
@@ -79,7 +79,8 @@ fun AddTextField(
             },
             singleLine = true,
             modifier = Modifier
-                .padding(5.dp, 0.dp, 0.dp, 5.dp),
+                .weight(3f)
+                .padding(6.dp, 0.dp, 0.dp, 6.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                 focusedTextColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -88,11 +89,16 @@ fun AddTextField(
                 unfocusedBorderColor = MaterialTheme.colorScheme.onTertiaryContainer,
                 focusedBorderColor = MaterialTheme.colorScheme.onTertiaryContainer,
                 focusedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                unfocusedLabelColor = MaterialTheme.colorScheme.onTertiaryContainer
+                unfocusedLabelColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                errorContainerColor = MaterialTheme.colorScheme.errorContainer,
+                errorLabelColor = MaterialTheme.colorScheme.errorContainer,
+                errorTextColor = MaterialTheme.colorScheme.onErrorContainer,
+                errorBorderColor = MaterialTheme.colorScheme.onErrorContainer
             ),
         )
         IconButton(
             modifier = Modifier
+                .weight(1f)
                 .size(30.dp),
             colors = IconButtonColors(
                 MaterialTheme.colorScheme.secondary,

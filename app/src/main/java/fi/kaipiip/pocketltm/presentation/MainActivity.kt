@@ -19,7 +19,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm.ui
+package fi.kaipiip.pocketltm.presentation
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -27,6 +27,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -34,7 +35,6 @@ import androidx.room3.Room
 import fi.kaipiip.pocketltm.data.database.PocketDatabase
 import fi.kaipiip.pocketltm.data.repository.PocketListItemRepositoryImpl
 import fi.kaipiip.pocketltm.ui.theme.PocketLTMTheme
-import fi.kaipiip.pocketltm.ui.view.PocketViewModel
 
 class MainActivity : ComponentActivity() {
     private val db by lazy {
@@ -58,6 +58,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        // Force status bar's icon colors white:
+        WindowCompat.getInsetsController(window, window.decorView)
+            .isAppearanceLightStatusBars = false
+
         setContent {
             PocketLTMTheme {
                 val state by viewModel.state.collectAsStateWithLifecycle()

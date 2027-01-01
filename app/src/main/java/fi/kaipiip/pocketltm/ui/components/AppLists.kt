@@ -19,11 +19,14 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm.ui.view.components
+package fi.kaipiip.pocketltm.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
@@ -57,38 +60,55 @@ import fi.kaipiip.pocketltm.model.item.*
  * Composes shopping list to main view
  * @param state ListItem state
  * @param onEvent Event handler
+ * @param modifier modifier.fillMaxWidth().padding(25.dp, 0.dp)
  * */
 @Composable
 fun ShoppingList(
     state: ItemState,
-    onEvent: (ItemEvent) -> Unit
+    onEvent: (ItemEvent) -> Unit,
+    modifier: Modifier,
 ) {
     val listSize = 15 // Amount of rows visible on screen
-    val listHeight = listSize * 30 // LazyColumn size
-    val foldedHeight = 11 * 27 //TODO(Opening keyboard shrinks column so, that top of list stays visible)
+    val rowHeight = 28
+    val rowSpacing = 2
 
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(MaterialTheme.shapes.small)
-            .height(listHeight.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp)
-    ){
-        items(state.items){ item ->
-            CreateItemRow(item, onEvent)
-        }
-        // Fill empty space with empty rows for visual context
-        if(state.items.size < listSize){
-            items(listSize - state.items.size){
-                Row(
-                    modifier = Modifier
-                        .background(MaterialTheme.colorScheme.primaryContainer)
-                        .height(28.dp)
-                        .fillMaxWidth()
-                ){}
+    Column(
+        modifier = modifier
+            .fillMaxHeight()
+            .clip(MaterialTheme.shapes.small),
+        verticalArrangement = Arrangement.spacedBy(rowSpacing.dp)
+    ) {
+        LazyColumn(
+            modifier = Modifier
+                .weight(4f, false)
+                .fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(rowSpacing.dp)
+        ){
+            items(state.items){ item ->
+                CreateItemRow(item, onEvent, rowHeight)
+            }
+            // Fill empty space with empty rows for visual context
+            if(state.items.size < listSize){
+                items(listSize - state.items.size){
+                    Row(
+                        modifier = Modifier
+                            .background(MaterialTheme.colorScheme.primaryContainer)
+                            .height(rowHeight.dp)
+                            .fillMaxWidth()
+                    ){}
+                }
             }
         }
+        // New modifiers to undo horizontal padding
+        EmptyListButton(onEvent, modifier = Modifier.weight(1f, false))
+        Spacer(
+            modifier = modifier
+                .height(3.dp)
+        )
+        AddTextField(modifier = Modifier, state, onEvent, "Add new item")
     }
+
+
 }
 
 /**
@@ -101,6 +121,7 @@ fun ShoppingList(
 private fun CreateItemRow(
     item: ListItem,
     onEvent: (ItemEvent) -> Unit,
+    rowHeight: Int
 ){
     // Variable and values for row content changes
     var selected by remember { mutableStateOf(false) }
@@ -134,7 +155,7 @@ private fun CreateItemRow(
     Row(
         modifier = Modifier
             .background(bgColor)
-            .height(28.dp)
+            .height(rowHeight.dp)
             .fillMaxWidth()
             .selectable(selected = false, enabled = true, onClick = {
                 selected = !selected

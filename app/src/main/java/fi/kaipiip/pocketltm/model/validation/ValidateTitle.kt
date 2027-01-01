@@ -19,29 +19,22 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-package fi.kaipiip.pocketltm.ui
+package fi.kaipiip.pocketltm.model.validation
+/**
+ * Validation for title related text fields.
+ * Accepts non-blank input
+ * */
+class ValidateTitle {
 
-import androidx.compose.runtime.Composable
-import fi.kaipiip.pocketltm.model.item.ItemEvent
-import fi.kaipiip.pocketltm.model.item.ItemState
-import fi.kaipiip.pocketltm.ui.view.ShoppingListScreen
-
-
-@Composable
-fun PocketLTMApp (
-    state: ItemState,
-    onEvent: (ItemEvent) -> Unit
-){
-    PocketLTMAppContent(
-        pocketLTMUIState = state,
-        onEvent = onEvent
-    )
-}
-
-@Composable
-fun PocketLTMAppContent(
-    pocketLTMUIState: ItemState,
-    onEvent: (ItemEvent) -> Unit
-){
-    ShoppingListScreen(state = pocketLTMUIState, onEvent = onEvent)
+    fun execute(title: String): TitleValidationResult{
+        if(title.trim().isBlank()){
+            return TitleValidationResult(
+                successful = false,
+                errorMessage = "Please fill this field"
+            )
+        }
+        return TitleValidationResult(
+            successful = true
+        )
+    }
 }
