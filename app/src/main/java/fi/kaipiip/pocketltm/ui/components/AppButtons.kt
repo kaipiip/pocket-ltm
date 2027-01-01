@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import fi.kaipiip.pocketltm.R
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -54,6 +55,12 @@ fun EmptyListButton(
     Box(
         modifier = modifier
             .height(40.dp)
+            .clip(RoundedCornerShape(
+                bottomStart = 8.dp,
+                topStart = 4.dp,
+                topEnd = 4.dp,
+                bottomEnd = 8.dp
+            ))
             .background(MaterialTheme.colorScheme.secondary)
             .clickable(
                 enabled = true,

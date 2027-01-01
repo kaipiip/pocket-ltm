@@ -71,12 +71,10 @@ fun ShoppingListScreen(
             modifier = Modifier
                 .weight(10f)
                 .fillMaxSize()
-                .imePadding()
-                .verticalScroll(rememberScrollState()),
+                .imePadding(),
             verticalArrangement = Arrangement.spacedBy(5.dp)
         ) {
             ShoppingList(state, onEvent, modifier)
-            AddTextField(modifier, state, onEvent, "Add new item")
         }
     }
 }

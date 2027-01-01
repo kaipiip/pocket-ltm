@@ -25,6 +25,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
@@ -58,31 +60,27 @@ import fi.kaipiip.pocketltm.model.item.*
  * Composes shopping list to main view
  * @param state ListItem state
  * @param onEvent Event handler
+ * @param modifier modifier.fillMaxWidth().padding(25.dp, 0.dp)
  * */
 @Composable
 fun ShoppingList(
     state: ItemState,
     onEvent: (ItemEvent) -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier,
 ) {
     val listSize = 15 // Amount of rows visible on screen
     val rowHeight = 28
     val rowSpacing = 2
-    val buttonsWithSpacing = 40 + rowSpacing
-    // Visible list height + empty button:
-    val listAndButtonsHeight = listSize * (rowHeight + rowSpacing) + buttonsWithSpacing
-    val listHeight = listSize * (rowHeight + rowSpacing)
 
     Column(
         modifier = modifier
-            .height(listAndButtonsHeight.dp)
+            .fillMaxHeight()
             .clip(MaterialTheme.shapes.small),
         verticalArrangement = Arrangement.spacedBy(rowSpacing.dp)
     ) {
         LazyColumn(
             modifier = Modifier
-                .height(listHeight.dp)
-                .weight(11f, false)
+                .weight(4f, false)
                 .fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(rowSpacing.dp)
         ){
@@ -101,8 +99,15 @@ fun ShoppingList(
                 }
             }
         }
-        EmptyListButton(onEvent, modifier = Modifier.weight(1f))
+        // New modifiers to undo horizontal padding
+        EmptyListButton(onEvent, modifier = Modifier.weight(1f, false))
+        Spacer(
+            modifier = modifier
+                .height(3.dp)
+        )
+        AddTextField(modifier = Modifier, state, onEvent, "Add new item")
     }
+
 
 }
 
