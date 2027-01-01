@@ -21,14 +21,17 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.presentation
 
-import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fitOutside
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.WindowInsetsRulers
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import fi.kaipiip.pocketltm.model.item.ItemEvent
@@ -59,6 +62,13 @@ fun PocketLTMAppContent(
             modifier = Modifier.fillMaxSize()
         ) {
             Scaffold() { innerPadding ->
+                /*Top color bar*/
+                Box(
+                    modifier = Modifier
+                        .fitOutside(WindowInsetsRulers.SafeDrawing.current)
+                        .background(MaterialTheme.colorScheme.secondary)
+                )
+                /*The rest of Home screen*/
                 ShoppingListScreen(
                     state = pocketLTMUIState,
                     onEvent = onEvent,

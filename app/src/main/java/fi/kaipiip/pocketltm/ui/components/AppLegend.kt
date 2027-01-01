@@ -21,11 +21,7 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.ui.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -33,25 +29,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * Creates a legend with view title, for example "Today's shopping list",
- * and the colored box at the top of the view.
+ * Creates a legend with view title, for example "Today's shopping list"
  * @param text view title
  * */
 @Composable
 fun CreateViewLegend(text: String, modifier: Modifier = Modifier){
 
-    /*Top color bar*/
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(25.dp)
-            .background(MaterialTheme.colorScheme.secondary)
-    )
-    /*View Legend*/
     Box(
         modifier = modifier,
         contentAlignment = Alignment.Center
