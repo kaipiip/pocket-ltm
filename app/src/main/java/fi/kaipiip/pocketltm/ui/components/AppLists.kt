@@ -199,6 +199,7 @@ private fun CreateItemRow(
         if(selected){
             IconButton(
                 onClick = {
+                    selected = false
                     onEvent(ItemEvent.DeleteItem(item))
                 },
                 modifier = Modifier.size(30.dp),
