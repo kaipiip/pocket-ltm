@@ -21,14 +21,21 @@
 // SOFTWARE.
 package fi.kaipiip.pocketltm.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.maxLengthReject
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonColors
@@ -36,7 +43,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextFieldLabelPosition
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import fi.kaipiip.pocketltm.R
 import fi.kaipiip.pocketltm.model.item.ItemEvent
 import fi.kaipiip.pocketltm.model.item.ItemState
+import kotlinx.coroutines.flow.collectLatest
 
 /**
  * Creates OutlinedTextField with parameter String as label.
@@ -61,29 +73,36 @@ fun AddTextField(
     onEvent: (ItemEvent) -> Unit,
     initialLabel: String = "",
 ){
-    
+
     Row(
         modifier = modifier
             .fillMaxWidth()
             .wrapContentHeight(align = Alignment.CenterVertically)
             .clip(MaterialTheme.shapes.extraSmall)
+            .border(border = BorderStroke(5.dp, MaterialTheme.colorScheme.secondary))
             .background(MaterialTheme.colorScheme.secondary),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val label = state.titleError ?: initialLabel
+        val textFieldState = rememberTextFieldState("")
+
+        LaunchedEffect(textFieldState) {
+            snapshotFlow { textFieldState.text.toString() }.collectLatest {
+                onEvent(ItemEvent.SetTitle(it))
+            }
+        }
+
         OutlinedTextField(
             isError = state.titleError != null,
-            value = state.title,
-            onValueChange = {
-                onEvent(ItemEvent.SetTitle(it))
-            },
+            state = textFieldState,
+            inputTransformation = InputTransformation.maxLengthReject(100),
             label = {
                 Text(label, fontStyle = FontStyle.Italic)
             },
-            singleLine = true,
+            labelPosition = TextFieldLabelPosition.Inside(),
+            lineLimits = TextFieldLineLimits.SingleLine,
             modifier = Modifier
-                .weight(3f)
-                .padding(6.dp, 0.dp, 0.dp, 6.dp),
+                .weight(3f),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                 focusedTextColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -94,7 +113,7 @@ fun AddTextField(
                 focusedLabelColor = MaterialTheme.colorScheme.onPrimary,
                 unfocusedLabelColor = MaterialTheme.colorScheme.onTertiaryContainer,
                 errorContainerColor = MaterialTheme.colorScheme.errorContainer,
-                errorLabelColor = MaterialTheme.colorScheme.errorContainer,
+                errorLabelColor = MaterialTheme.colorScheme.onErrorContainer,
                 errorTextColor = MaterialTheme.colorScheme.onErrorContainer,
                 errorBorderColor = MaterialTheme.colorScheme.onErrorContainer
             ),
@@ -102,11 +121,10 @@ fun AddTextField(
                 keyboardType = KeyboardType.ShortMessage,
                 imeAction = ImeAction.Done
             ),
-            keyboardActions = KeyboardActions(
-                onDone = {
-                    onEvent(ItemEvent.SaveItem)
-                }
-            )
+            onKeyboardAction = {
+                onEvent(ItemEvent.SaveItem)
+                textFieldState.clearText()
+            }
         )
         IconButton(
             modifier = Modifier
@@ -120,6 +138,7 @@ fun AddTextField(
             ),
             onClick = {
                 onEvent(ItemEvent.SaveItem)
+                textFieldState.clearText()
             }
         ) {
             Icon(
