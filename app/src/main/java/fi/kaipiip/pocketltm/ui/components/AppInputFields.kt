@@ -27,6 +27,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonColors
@@ -40,6 +42,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import fi.kaipiip.pocketltm.R
 import fi.kaipiip.pocketltm.model.item.ItemEvent
@@ -57,8 +61,7 @@ fun AddTextField(
     onEvent: (ItemEvent) -> Unit,
     initialLabel: String = "",
 ){
-
-    // TODO(Pressing enter adds item to shopping list)
+    
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -95,6 +98,15 @@ fun AddTextField(
                 errorTextColor = MaterialTheme.colorScheme.onErrorContainer,
                 errorBorderColor = MaterialTheme.colorScheme.onErrorContainer
             ),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.ShortMessage,
+                imeAction = ImeAction.Done
+            ),
+            keyboardActions = KeyboardActions(
+                onDone = {
+                    onEvent(ItemEvent.SaveItem)
+                }
+            )
         )
         IconButton(
             modifier = Modifier
